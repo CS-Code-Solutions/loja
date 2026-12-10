@@ -870,6 +870,7 @@
           catalogProducts = prodSnap.docs.map(d => ({ id: d.id, ...d.data() }));
           localStorage.setItem('apexx_nutrition_products', JSON.stringify(catalogProducts));
           renderCatalog();
+          updateCartUI();
         }
       } catch (err) {
         console.warn('Falha ao buscar produtos no Firestore:', err);
@@ -904,6 +905,13 @@
       localStorage.setItem('apexx_nutrition_cart', JSON.stringify(cart));
     }
 
+    function resolveCartItemImg(item) {
+      const fromCatalog = catalogProducts.find(
+        (p) => p.name === item.name || p.displayTitle === item.name
+      )?.img;
+      return fromCatalog || item.img || './logoapexx.png';
+    }
+
     function clearCartFeedback() {
       const feedback = document.getElementById('cart-feedback');
       if (feedback) {
@@ -922,11 +930,14 @@
 
     window.addToCart = function addToCart(name, price, img) {
       clearCartFeedback();
+      const matched = catalogProducts.find((p) => p.name === name || p.displayTitle === name);
+      const resolvedImg = matched?.img || img || './logoapexx.png';
       const existing = cart.find((item) => item.name === name);
       if (existing) {
         existing.qty += 1;
+        existing.img = resolvedImg;
       } else {
-        cart.push({ name, price, img, qty: 1 });
+        cart.push({ name, price, img: resolvedImg, qty: 1 });
       }
       saveCart();
       updateCartUI();
@@ -982,20 +993,33 @@
         return;
       }
 
-      container.innerHTML = cart.map((item, index) => `
-        <div class="flex items-center gap-3.5 bg-carbon p-3.5 rounded-2xl shadow-soft border border-white/10 transition-all hover:border-primary/40">
-          <img src="${item.img}" draggable="false" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl shrink-0 border border-white/10">
-          <div class="flex-1 min-w-0">
-            <h4 class="font-bold text-sm text-white truncate leading-tight">${item.name}</h4>
-            <p class="text-xs font-black text-primary-glow mt-1">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</p>
+      container.innerHTML = cart.map((item, index) => {
+        const thumbSrc = resolveCartItemImg(item);
+        return `
+          <div class="flex items-center gap-3.5 bg-carbon p-3.5 rounded-2xl shadow-soft border border-white/10 transition-all hover:border-primary/40">
+            <div class="w-16 h-16 rounded-xl shrink-0 border border-white/10 bg-steel flex items-center justify-center overflow-hidden relative">
+              <i class="fas fa-dumbbell text-primary-glow/70 text-xl"></i>
+              <img
+                src="${thumbSrc}"
+                draggable="false"
+                alt=""
+                class="w-full h-full object-cover absolute inset-0"
+                onload="this.previousElementSibling.style.display='none'"
+                onerror="this.classList.add('hidden')"
+              >
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-white truncate leading-tight">${item.name}</h4>
+              <p class="text-xs font-black text-primary-glow mt-1">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-surface px-2.5 py-1.5 rounded-full border border-white/10">
+              <button onclick="changeQty(${index}, -1)" class="w-6 h-6 rounded-full bg-steel text-white text-xs font-bold flex items-center justify-center hover:bg-primary transition-colors active:scale-90">-</button>
+              <span class="text-xs font-bold text-white px-1.5 min-w-[1.2rem] text-center">${item.qty}</span>
+              <button onclick="changeQty(${index}, 1)" class="w-6 h-6 rounded-full bg-steel text-white text-xs font-bold flex items-center justify-center hover:bg-primary transition-colors active:scale-90">+</button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 bg-surface px-2.5 py-1.5 rounded-full border border-white/10">
-            <button onclick="changeQty(${index}, -1)" class="w-6 h-6 rounded-full bg-steel text-white text-xs font-bold flex items-center justify-center hover:bg-primary transition-colors active:scale-90">-</button>
-            <span class="text-xs font-bold text-white px-1.5 min-w-[1.2rem] text-center">${item.qty}</span>
-            <button onclick="changeQty(${index}, 1)" class="w-6 h-6 rounded-full bg-steel text-white text-xs font-bold flex items-center justify-center hover:bg-primary transition-colors active:scale-90">+</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     window.toggleCartModal = function toggleCartModal() {
