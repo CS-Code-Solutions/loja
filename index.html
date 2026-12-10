@@ -423,6 +423,7 @@
       <div class="text-center mb-6">
         <p class="font-display italic uppercase tracking-widest text-lg text-primary-glow">catálogo oficial</p>
         <h2 class="text-4xl sm:text-5xl font-display font-black uppercase text-white">Escolha seu suplemento</h2>
+        <p class="text-xs text-muted mt-1">Toque em qualquer produto para ver detalhes e foto ampliada</p>
       </div>
 
       <!-- Filtros -->
@@ -569,6 +570,51 @@
       </div>
     </div>
   </footer>
+
+  <!-- Janela Flutuante de Detalhes do Produto -->
+  <div id="product-detail-modal" onclick="if(event.target === this) closeProductModal()" class="fixed inset-0 z-[105] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-all duration-300">
+    <div class="w-full max-w-md bg-surface text-silver max-h-[88vh] rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden border border-white/15">
+      <!-- Imagem Ampliada -->
+      <div class="relative aspect-[4/3] w-full bg-steel overflow-hidden shrink-0 flex items-center justify-center border-b border-white/10">
+        <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain pointer-events-none">
+        <img id="detail-modal-img" src="./logoapexx.png" draggable="false" onerror="handleImageFallback(this)" alt="" class="w-full h-full object-cover absolute inset-0">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-black/35 pointer-events-none"></div>
+
+        <span id="detail-modal-badge" class="hidden absolute top-4 left-4 bg-gradient-apexx text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-apexx"></span>
+
+        <button onclick="closeProductModal()" aria-label="Fechar detalhes do produto" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-carbon/85 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-all active:scale-95">
+          <i class="fas fa-times text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo Detalhado -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-3.5 no-scrollbar">
+        <div class="flex items-center justify-between gap-2">
+          <span id="detail-modal-unit" class="text-xs font-bold uppercase tracking-wider text-primary-glow bg-primary/15 border border-primary/30 px-3 py-1 rounded-full"></span>
+          <span id="detail-modal-price" class="font-display font-black text-3xl text-white"></span>
+        </div>
+
+        <h3 id="detail-modal-title" class="font-display font-black uppercase text-2xl sm:text-3xl leading-tight text-white"></h3>
+
+        <p id="detail-modal-desc" class="text-sm text-silver/90 leading-relaxed"></p>
+
+        <div id="detail-modal-extra-wrap" class="hidden bg-carbon/80 border border-white/10 rounded-2xl p-3.5 space-y-1">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Informações adicionais</p>
+          <p id="detail-modal-extra" class="text-xs text-silver leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Rodapé de Ação -->
+      <div class="p-5 sm:p-6 bg-carbon border-t border-white/10 flex flex-col gap-2.5 shrink-0">
+        <button id="detail-modal-add-btn" class="w-full rounded-full bg-gradient-apexx text-white font-extrabold uppercase tracking-wide py-3.5 px-4 shadow-apexx border border-white/15 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all text-sm">
+          <i class="fas fa-plus"></i> Adicionar ao Carrinho
+        </button>
+        <button onclick="closeProductModal()" class="w-full rounded-full bg-white/10 text-white font-bold py-2.5 text-xs text-center hover:bg-white/15 transition-colors">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Janela Flutuante com Bordas Arredondadas -->
   <div id="cart-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-all duration-300">
@@ -786,12 +832,12 @@
     }
 
     const fallbackProducts = [
-      { name: 'Carnibol Beef Protein (300g)', displayTitle: 'Carnibol Beef Protein', unitLabel: 'Pote 300g', price: 139.90, category: 'proteina', desc: 'Suplemento alimentar em pó. Força extrema, construção muscular e performance máxima.', img: './1000872606.jpg', badge: 'Mais pedido' },
-      { name: 'Insane Ghost (350g)', displayTitle: 'Insane Ghost', unitLabel: 'Caixa 350g', price: 149.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', img: './1000872566.jpg', badge: 'Apexx' },
-      { name: 'Psichotic Dragon', displayTitle: 'Psichotic Dragon', unitLabel: 'Pote em pó', price: 144.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó de alta potência. Mais energia, foco intenso e performance máxima.', img: './1000872600.jpg', badge: '' },
-      { name: 'Ectoplasma Super Power', displayTitle: 'Ectoplasma Super Power', unitLabel: 'Pote em pó', price: 134.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó. Mais energia, foco intenso e performance máxima.', img: './1000872592.jpg', badge: 'Favorito' },
-      { name: 'Insane Mad (350g)', displayTitle: 'Insane Mad', unitLabel: 'Caixa 350g', price: 139.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', img: './1000872568.jpg', badge: '' },
-      { name: 'Psichotic Demon Black (150g)', displayTitle: 'Psichotic Demon Black', unitLabel: 'Pote 150g', price: 119.90, category: 'combos', desc: 'Suplemento alimentar em pó 150g. Mais energia, foco intenso e performance máxima.', img: './1000872590.jpg', badge: '' }
+      { name: 'Carnibol Beef Protein (300g)', displayTitle: 'Carnibol Beef Protein', unitLabel: 'Pote 300g', price: 139.90, category: 'proteina', desc: 'Suplemento alimentar em pó. Força extrema, construção muscular e performance máxima.', details: 'Proteína de alta absorção pensada para recuperação muscular e suporte em treinos intensos.', img: './1000872606.jpg', badge: 'Mais pedido' },
+      { name: 'Insane Ghost (350g)', displayTitle: 'Insane Ghost', unitLabel: 'Caixa 350g', price: 149.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', details: 'Fórmula pré-treino concentrada para elevar o estado de alerta, disposição e resistência durante o treino.', img: './1000872566.jpg', badge: 'Apexx' },
+      { name: 'Psichotic Dragon', displayTitle: 'Psichotic Dragon', unitLabel: 'Pote em pó', price: 144.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó de alta potência. Mais energia, foco intenso e performance máxima.', details: 'Indicado para sessões de alta exigência física que pedem foco rápido e intensidade.', img: './1000872600.jpg', badge: '' },
+      { name: 'Ectoplasma Super Power', displayTitle: 'Ectoplasma Super Power', unitLabel: 'Pote em pó', price: 134.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó. Mais energia, foco intenso e performance máxima.', details: 'Opção prática em pó para reforçar energia e rendimento nos treinos do dia a dia.', img: './1000872592.jpg', badge: 'Favorito' },
+      { name: 'Insane Mad (350g)', displayTitle: 'Insane Mad', unitLabel: 'Caixa 350g', price: 139.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', details: 'Apresentação de 350g voltada para intensidade máxima e constância nos treinos.', img: './1000872568.jpg', badge: '' },
+      { name: 'Psichotic Demon Black (150g)', displayTitle: 'Psichotic Demon Black', unitLabel: 'Pote 150g', price: 119.90, category: 'combos', desc: 'Suplemento alimentar em pó 150g. Mais energia, foco intenso e performance máxima.', details: 'Formato compacto de 150g com pegada intensa para quem busca máxima performance.', img: './1000872590.jpg', badge: '' }
     ];
 
     function normalizeFilterCategory(cat = '') {
@@ -866,14 +912,80 @@
       setSafeImageSrc(document.getElementById('fan-img-right'), fanPool[2] || fanPool[0]);
     }
 
+    window.openProductModal = function openProductModal(index) {
+      const p = catalogProducts[index];
+      if (!p) return;
+
+      const title = p.displayTitle || p.name;
+      const unit = p.unitLabel || p.category || 'Unidade';
+      const priceNum = Number(p.price) || 0;
+      const imgSrc = isValidImageSource(p.img) ? p.img.trim() : './logoapexx.png';
+
+      const imgEl = document.getElementById('detail-modal-img');
+      const badgeEl = document.getElementById('detail-modal-badge');
+      const unitEl = document.getElementById('detail-modal-unit');
+      const priceEl = document.getElementById('detail-modal-price');
+      const titleEl = document.getElementById('detail-modal-title');
+      const descEl = document.getElementById('detail-modal-desc');
+      const extraWrapEl = document.getElementById('detail-modal-extra-wrap');
+      const extraEl = document.getElementById('detail-modal-extra');
+      const addBtn = document.getElementById('detail-modal-add-btn');
+
+      if (imgEl) {
+        setSafeImageSrc(imgEl, imgSrc);
+        imgEl.alt = title;
+      }
+
+      if (badgeEl) {
+        if (p.badge) {
+          badgeEl.textContent = p.badge;
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.textContent = '';
+          badgeEl.classList.add('hidden');
+        }
+      }
+
+      if (unitEl) unitEl.textContent = unit;
+      if (priceEl) priceEl.textContent = `R$ ${priceNum.toFixed(2).replace('.', ',')}`;
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = p.desc || 'Suplemento oficial APEXX NUTRITION LTDA.';
+
+      const extraInfo = p.details || p.benefit || p.benefits || '';
+      if (extraWrapEl && extraEl) {
+        if (extraInfo && String(extraInfo).trim() !== String(p.desc || '').trim()) {
+          extraEl.textContent = extraInfo;
+          extraWrapEl.classList.remove('hidden');
+        } else {
+          extraEl.textContent = '';
+          extraWrapEl.classList.add('hidden');
+        }
+      }
+
+      if (addBtn) {
+        addBtn.onclick = () => {
+          closeProductModal();
+          window.addToCart(p.name, priceNum, imgSrc);
+        };
+      }
+
+      document.getElementById('product-detail-modal')?.classList.remove('hidden');
+    };
+
+    window.closeProductModal = function closeProductModal() {
+      document.getElementById('product-detail-modal')?.classList.add('hidden');
+    };
+
     function renderCatalog() {
       const grid = document.getElementById('products-grid');
       if (!grid) return;
 
-      const filtered = catalogProducts.filter((p) => {
-        if (activeFilter === 'todos') return true;
-        return normalizeFilterCategory(p.category) === activeFilter;
-      });
+      const filtered = catalogProducts
+        .map((p, originalIndex) => ({ ...p, originalIndex }))
+        .filter((p) => {
+          if (activeFilter === 'todos') return true;
+          return normalizeFilterCategory(p.category) === activeFilter;
+        });
 
       grid.innerHTML = filtered.map((p, idx) => {
         const title = p.displayTitle || p.name;
@@ -886,7 +998,7 @@
         const delayMs = Math.min(idx * 65, 320);
 
         return `
-          <article style="transition-delay: ${delayMs}ms" class="reveal-item product-card bg-surface border border-white/10 rounded-[1.5rem] shadow-soft overflow-hidden flex flex-col justify-between">
+          <article onclick="openProductModal(${p.originalIndex})" style="transition-delay: ${delayMs}ms" class="reveal-item product-card cursor-pointer bg-surface border border-white/10 rounded-[1.5rem] shadow-soft overflow-hidden flex flex-col justify-between">
             <div>
               <div class="relative aspect-[4/5] bg-steel overflow-hidden flex items-center justify-center">
                 <img src="./logoapexx.png" draggable="false" alt="" class="w-20 opacity-20 object-contain pointer-events-none">
@@ -903,7 +1015,7 @@
                 <span class="text-xs text-muted font-medium">${unit}</span>
                 <span class="text-base font-black text-primary-glow">R$ ${priceNum.toFixed(2).replace('.', ',')}</span>
               </div>
-              <button onclick="addToCart('${String(p.name).replace(/'/g, "\\'")}', ${priceNum}, '${String(imgSrc).replace(/'/g, "\\'")}')" class="w-full rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase tracking-wide py-2.5 flex items-center justify-center gap-1.5 shadow-apexx border border-white/10 hover:scale-[1.02] active:scale-95 transition-transform">
+              <button onclick="event.stopPropagation(); addToCart('${String(p.name).replace(/'/g, "\\'")}', ${priceNum}, '${String(imgSrc).replace(/'/g, "\\'")}')" class="w-full rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase tracking-wide py-2.5 flex items-center justify-center gap-1.5 shadow-apexx border border-white/10 hover:scale-[1.02] active:scale-95 transition-transform">
                 <i class="fas fa-plus"></i> Adicionar
               </button>
             </div>
