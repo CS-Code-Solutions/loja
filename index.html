@@ -67,6 +67,7 @@
           },
           backgroundImage: {
             'gradient-apexx': 'linear-gradient(125deg, #8f0018 0%, #d90429 52%, #ff2a4b 100%)',
+            'gradient-metal-red': 'linear-gradient(145deg, #b90523 0%, #ff2a4b 45%, #7a0014 100%)',
             'gradient-chrome': 'linear-gradient(180deg, #ffffff 0%, #d4d4d8 52%, #71717a 100%)'
           },
           animation: {
@@ -249,11 +250,11 @@
 
       <button
         onclick="toggleCartModal()"
-        class="shrink-0 rounded-full bg-whatsapp text-carbon font-bold px-3.5 py-1.5 shadow-soft transition-all duration-300 hover:scale-105 flex items-center gap-1.5 text-xs relative mr-1"
+        class="shrink-0 rounded-full bg-gradient-metal-red text-white font-bold px-3.5 py-1.5 shadow-apexx border border-primary-glow/60 ring-1 ring-inset ring-white/25 transition-all duration-300 hover:scale-105 flex items-center gap-1.5 text-xs relative mr-1"
       >
         <i class="fas fa-shopping-basket text-xs"></i>
         <span>Ver Pedido</span>
-        <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center border border-carbon">0</span>
+        <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-carbon text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center border border-white/25">0</span>
       </button>
     </div>
   </header>
