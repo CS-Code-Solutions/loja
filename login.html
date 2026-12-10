@@ -50,7 +50,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Card de Login com LED Reativo */
     .led-card {
       position: relative;
       background: rgba(18, 18, 22, 0.9);
@@ -195,7 +194,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
             <h2 class="text-4xl font-display font-black uppercase text-white">Gestão de Suplementos</h2>
-            <p class="text-xs text-muted mt-1">Imagens enviadas são automaticamente compactadas para alta performance.</p>
+            <p class="text-xs text-muted mt-1">Imagens enviadas são compactadas e sincronizadas com o banco de dados.</p>
           </div>
           <button onclick="openProductModal()" class="btn-gradient rounded-full text-white font-extrabold uppercase tracking-wide px-6 py-3 shadow-apexx border border-white/10 hover:scale-105 transition-all text-xs flex items-center gap-2">
             <i class="fas fa-plus"></i> Novo Produto
@@ -293,7 +292,7 @@
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <h3 class="font-display font-black uppercase text-2xl text-white leading-none">Novos Combos & Ofertas</h3>
-                <p class="text-[11px] text-muted mt-1">Ofertas extras cadastradas no painel.</p>
+                <p class="text-[11px] text-muted mt-1">Ofertas extras cadastradas no banco.</p>
               </div>
               <button type="button" onclick="openComboModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-primary text-white flex items-center justify-center text-xs transition-colors" title="Adicionar combo ou oferta">
                 <i class="fas fa-plus"></i>
@@ -467,7 +466,31 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      getDoc,
+      setDoc,
+      addDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyANIt4z4_pLniVfRWkqiF2_4RhJCN-wKSQ",
+      authDomain: "loja-ac1e6.firebaseapp.com",
+      projectId: "loja-ac1e6",
+      storageBucket: "loja-ac1e6.firebasestorage.app",
+      messagingSenderId: "29085244593",
+      appId: "1:29085244593:web:a36aa2707bd29895965690"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     // LED Card Mouse Tracker
     const loginCard = document.getElementById('login-card');
     if (loginCard) {
@@ -494,24 +517,24 @@
       if (toast) toast.classList.add('hidden');
     }
 
-    // Login Simples
-    function handleLogin(e) {
+    window.hideToast = hideToast;
+
+    window.handleLogin = function handleLogin(e) {
       e.preventDefault();
       hideToast();
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
       document.getElementById('admin-view').classList.add('flex');
-    }
+    };
 
-    function handleLogout() {
+    window.handleLogout = function handleLogout() {
       hideToast();
       document.getElementById('admin-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('flex');
       document.getElementById('login-view').classList.remove('hidden');
-    }
+    };
 
-    // Alternar Abas e Atualizar Destaque do Botão
-    function switchTab(tabId) {
+    window.switchTab = function switchTab(tabId) {
       hideToast();
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
 
@@ -528,7 +551,7 @@
         activeBtn.classList.add('btn-gradient', 'text-white', 'shadow-apexx');
         activeBtn.classList.remove('text-silver/80', 'hover:bg-white/10');
       }
-    }
+    };
 
     // Compactação de Imagens com Canvas por contexto
     const compressedImages = {
@@ -537,7 +560,7 @@
       combo: ''
     };
 
-    function compressImage(file, maxWidth = 800, quality = 0.75) {
+    function compressImage(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.readAsDataURL(file);
@@ -566,7 +589,7 @@
       });
     }
 
-    async function previewAndCompress(input, imgElementId, labelElementId, statusElementId, contextKey = 'product') {
+    window.previewAndCompress = async function previewAndCompress(input, imgElementId, labelElementId, statusElementId, contextKey = 'product') {
       if (input.files && input.files[0]) {
         const file = input.files[0];
         const statusEl = statusElementId ? document.getElementById(statusElementId) : null;
@@ -596,19 +619,33 @@
           statusEl.innerText = `Otimizada: ${originalKB}KB -> ${compressedKB}KB`;
         }
       }
-    }
+    };
 
-    // Estado dos Produtos & Renderização Local
-    let products = JSON.parse(localStorage.getItem('apexx_nutrition_products')) || [
-      { name: 'Carnibol Beef Protein (300g)', price: 139.90, category: 'Proteínas', desc: 'Suplemento alimentar em pó. Força extrema e construção muscular.', img: './1000872606.jpg' },
-      { name: 'Insane Ghost (350g)', price: 149.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g. Mais energia e foco intenso.', img: './1000872566.jpg' },
-      { name: 'Psichotic Dragon', price: 144.90, category: 'Pré-Treinos', desc: 'Fórmula em pó de alta potência e performance máxima.', img: './1000872600.jpg' },
-      { name: 'Ectoplasma Super Power', price: 134.90, category: 'Pré-Treinos', desc: 'Mais energia, foco intenso e performance máxima.', img: './1000872592.jpg' },
-      { name: 'Insane Mad (350g)', price: 139.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g para treinos intensos.', img: './1000872568.jpg' },
-      { name: 'Psichotic Demon Black (150g)', price: 119.90, category: 'Combos', desc: 'Suplemento alimentar em pó 150g de alta intensidade.', img: './1000872590.jpg' }
+    // ================= PRODUTOS (FIRESTORE + CACHE LOCAL) =================
+    const defaultProducts = [
+      { id: 'prod-1', name: 'Carnibol Beef Protein (300g)', price: 139.90, category: 'Proteínas', desc: 'Suplemento alimentar em pó. Força extrema e construção muscular.', img: './1000872606.jpg', badge: 'Mais pedido' },
+      { id: 'prod-2', name: 'Insane Ghost (350g)', price: 149.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g. Mais energia e foco intenso.', img: './1000872566.jpg', badge: 'Apexx' },
+      { id: 'prod-3', name: 'Psichotic Dragon', price: 144.90, category: 'Pré-Treinos', desc: 'Fórmula em pó de alta potência e performance máxima.', img: './1000872600.jpg', badge: '' },
+      { id: 'prod-4', name: 'Ectoplasma Super Power', price: 134.90, category: 'Pré-Treinos', desc: 'Mais energia, foco intenso e performance máxima.', img: './1000872592.jpg', badge: 'Favorito' },
+      { id: 'prod-5', name: 'Insane Mad (350g)', price: 139.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g para treinos intensos.', img: './1000872568.jpg', badge: '' },
+      { id: 'prod-6', name: 'Psichotic Demon Black (150g)', price: 119.90, category: 'Combos', desc: 'Suplemento alimentar em pó 150g de alta intensidade.', img: './1000872590.jpg', badge: '' }
     ];
 
+    let products = JSON.parse(localStorage.getItem('apexx_nutrition_products')) || [...defaultProducts];
     let editingIndex = null;
+
+    async function loadProductsFromDB() {
+      try {
+        const snap = await getDocs(collection(db, 'apexx_products'));
+        if (!snap.empty) {
+          products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          localStorage.setItem('apexx_nutrition_products', JSON.stringify(products));
+          renderProducts();
+        }
+      } catch (err) {
+        console.warn('Firestore produtos indisponível no momento, usando cache local:', err);
+      }
+    }
 
     function renderProducts() {
       const grid = document.getElementById('products-grid');
@@ -633,7 +670,7 @@
       `).join('');
     }
 
-    function openProductModal() {
+    window.openProductModal = function openProductModal() {
       editingIndex = null;
       document.getElementById('modal-product-title').innerText = 'Cadastrar Produto';
       document.getElementById('prod-title').value = '';
@@ -646,9 +683,9 @@
       document.getElementById('prod-preview-img').classList.add('hidden');
       document.getElementById('compress-status').innerText = '';
       document.getElementById('product-modal').classList.remove('hidden');
-    }
+    };
 
-    function editProduct(index) {
+    window.editProduct = function editProduct(index) {
       editingIndex = index;
       const p = products[index];
       document.getElementById('modal-product-title').innerText = 'Editar Produto';
@@ -665,13 +702,13 @@
       imgEl.classList.remove('hidden');
 
       document.getElementById('product-modal').classList.remove('hidden');
-    }
+    };
 
-    function closeProductModal() {
+    window.closeProductModal = function closeProductModal() {
       document.getElementById('product-modal').classList.add('hidden');
-    }
+    };
 
-    function saveProduct(e) {
+    window.saveProduct = async function saveProduct(e) {
       e.preventDefault();
       const title = document.getElementById('prod-title').value.trim();
       const price = parseFloat(document.getElementById('prod-price').value);
@@ -685,22 +722,53 @@
         return;
       }
 
-      const productData = { name: title, price, category, desc, img: compressedImages.product };
+      const currentItem = editingIndex !== null ? products[editingIndex] : null;
+      const docId = currentItem?.id || `prod-${Date.now()}`;
+      const productData = {
+        id: docId,
+        name: title,
+        price,
+        category,
+        desc,
+        img: compressedImages.product,
+        badge: currentItem?.badge || ''
+      };
 
-      if (editingIndex !== null) {
-        products[editingIndex] = productData;
-        showToast('Produto atualizado com sucesso.');
-      } else {
-        products.push(productData);
-        showToast('Novo produto adicionado ao catálogo.');
+      try {
+        await setDoc(doc(db, 'apexx_products', docId), productData);
+        if (editingIndex !== null) {
+          products[editingIndex] = productData;
+          showToast('Produto atualizado no banco de dados.');
+        } else {
+          products.push(productData);
+          showToast('Novo produto salvo no banco de dados.');
+        }
+        localStorage.setItem('apexx_nutrition_products', JSON.stringify(products));
+        renderProducts();
+        closeProductModal();
+      } catch (err) {
+        errorEl.textContent = 'Erro ao salvar no Firestore. Verifique as regras de acesso do banco.';
+        errorEl.classList.remove('hidden');
       }
+    };
 
+    window.deleteProduct = async function deleteProduct(index) {
+      const item = products[index];
+      if (!item) return;
+      try {
+        if (item.id) {
+          await deleteDoc(doc(db, 'apexx_products', item.id));
+        }
+      } catch (err) {
+        console.warn('Erro ao remover no Firestore:', err);
+      }
+      products.splice(index, 1);
       localStorage.setItem('apexx_nutrition_products', JSON.stringify(products));
       renderProducts();
-      closeProductModal();
-    }
+      showToast('Produto removido.');
+    };
 
-    // Combo Principal & Benefício + Novos Combos/Ofertas
+    // ================= COMBO PRINCIPAL & NOVOS COMBOS (FIRESTORE) =================
     const defaultPromo = {
       title: 'Combo Força Extrema!',
       items: 'Carnibol + Insane Ghost',
@@ -733,7 +801,31 @@
       }
     }
 
-    function savePromo(e) {
+    async function loadPromoAndCombosFromDB() {
+      try {
+        const promoSnap = await getDoc(doc(db, 'apexx_config', 'promo_principal'));
+        if (promoSnap.exists()) {
+          promoData = { ...defaultPromo, ...promoSnap.data() };
+          localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoData));
+          hydratePromoForm();
+        }
+      } catch (err) {
+        console.warn('Erro ao carregar promo do Firestore:', err);
+      }
+
+      try {
+        const combosSnap = await getDocs(collection(db, 'apexx_extra_combos'));
+        if (!combosSnap.empty) {
+          extraCombos = combosSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
+          renderExtraCombos();
+        }
+      } catch (err) {
+        console.warn('Erro ao carregar combos extras do Firestore:', err);
+      }
+    }
+
+    window.savePromo = async function savePromo(e) {
       e.preventDefault();
       promoData = {
         title: document.getElementById('promo-title').value.trim(),
@@ -744,8 +836,13 @@
         img: compressedImages.promo || promoData.img || './1000872606.jpg'
       };
       localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoData));
-      showToast('Combo em destaque e benefício atualizados com sucesso.');
-    }
+      try {
+        await setDoc(doc(db, 'apexx_config', 'promo_principal'), promoData);
+        showToast('Combo em destaque e benefício salvos no banco.');
+      } catch (err) {
+        showToast('Salvo localmente. Confira as permissões do Firestore.');
+      }
+    };
 
     function renderExtraCombos() {
       const container = document.getElementById('combos-extra-list');
@@ -777,7 +874,7 @@
       `).join('');
     }
 
-    function openComboModal() {
+    window.openComboModal = function openComboModal() {
       compressedImages.combo = '';
       document.getElementById('new-combo-title').value = '';
       document.getElementById('new-combo-items').value = '';
@@ -787,13 +884,13 @@
       document.getElementById('new-combo-preview-img').src = './1000872606.jpg';
       document.getElementById('new-combo-compress-status').innerText = 'Padrão: ./1000872606.jpg';
       document.getElementById('combo-modal').classList.remove('hidden');
-    }
+    };
 
-    function closeComboModal() {
+    window.closeComboModal = function closeComboModal() {
       document.getElementById('combo-modal').classList.add('hidden');
-    }
+    };
 
-    function saveNewCombo(e) {
+    window.saveNewCombo = async function saveNewCombo(e) {
       e.preventDefault();
       const title = document.getElementById('new-combo-title').value.trim();
       const items = document.getElementById('new-combo-items').value.trim();
@@ -803,21 +900,38 @@
 
       if (!title || !items || Number.isNaN(price) || !benefit) return;
 
-      extraCombos.push({ title, items, price, benefit, img });
+      const comboObj = { title, items, price, benefit, img };
+      try {
+        const ref = await addDoc(collection(db, 'apexx_extra_combos'), comboObj);
+        comboObj.id = ref.id;
+      } catch (err) {
+        comboObj.id = `combo-${Date.now()}`;
+      }
+
+      extraCombos.push(comboObj);
       localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
       renderExtraCombos();
       closeComboModal();
-      showToast('Novo combo / oferta adicionado com sucesso.');
-    }
+      showToast('Novo combo / oferta salvo.');
+    };
 
-    function deleteExtraCombo(idx) {
+    window.deleteExtraCombo = async function deleteExtraCombo(idx) {
+      const combo = extraCombos[idx];
+      if (!combo) return;
+      try {
+        if (combo.id && !String(combo.id).startsWith('combo-')) {
+          await deleteDoc(doc(db, 'apexx_extra_combos', combo.id));
+        }
+      } catch (err) {
+        console.warn('Erro ao remover combo no Firestore:', err);
+      }
       extraCombos.splice(idx, 1);
       localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
       renderExtraCombos();
       showToast('Combo removido.');
-    }
+    };
 
-    // Banners / Destaques Render
+    // ================= BANNERS & CATEGORIAS =================
     let banners = JSON.parse(localStorage.getItem('apexx_nutrition_banners')) || [
       { title: 'Banner Principal (Roda 1x e trava no último frame)', src: './banner.mp4' }
     ];
@@ -837,37 +951,45 @@
       `).join('');
     }
 
-    function openBannerModal() {
+    window.openBannerModal = function openBannerModal() {
       document.getElementById('banner-title').value = '';
       document.getElementById('banner-src').value = './banner.mp4';
       document.getElementById('banner-modal').classList.remove('hidden');
-    }
+    };
 
-    function closeBannerModal() {
+    window.closeBannerModal = function closeBannerModal() {
       document.getElementById('banner-modal').classList.add('hidden');
-    }
+    };
 
-    function saveBanner(e) {
+    window.saveBanner = async function saveBanner(e) {
       e.preventDefault();
       const title = document.getElementById('banner-title').value.trim();
       const src = document.getElementById('banner-src').value.trim();
       if (!title || !src) return;
-
       banners.push({ title, src });
       localStorage.setItem('apexx_nutrition_banners', JSON.stringify(banners));
+      try {
+        await setDoc(doc(db, 'apexx_config', 'banners'), { items: banners });
+      } catch (err) {
+        console.warn('Erro ao salvar banner:', err);
+      }
       renderBanners();
       closeBannerModal();
       showToast('Destaque de banner salvo.');
-    }
+    };
 
-    function deleteBanner(idx) {
+    window.deleteBanner = async function deleteBanner(idx) {
       banners.splice(idx, 1);
       localStorage.setItem('apexx_nutrition_banners', JSON.stringify(banners));
+      try {
+        await setDoc(doc(db, 'apexx_config', 'banners'), { items: banners });
+      } catch (err) {
+        console.warn('Erro ao atualizar banners:', err);
+      }
       renderBanners();
       showToast('Destaque removido.');
-    }
+    };
 
-    // Categorias Render
     let categories = JSON.parse(localStorage.getItem('apexx_nutrition_categories')) || ['Pré-Treinos', 'Proteínas', 'Hardcore', 'Combos'];
 
     function renderCategories() {
@@ -880,23 +1002,33 @@
       `).join('');
     }
 
-    function addCategory() {
+    window.addCategory = async function addCategory() {
       const input = document.getElementById('new-cat-name');
       if (input.value.trim()) {
         categories.push(input.value.trim());
         localStorage.setItem('apexx_nutrition_categories', JSON.stringify(categories));
+        try {
+          await setDoc(doc(db, 'apexx_config', 'categories'), { items: categories });
+        } catch (err) {
+          console.warn('Erro ao salvar categoria:', err);
+        }
         input.value = '';
         renderCategories();
         showToast('Categoria adicionada.');
       }
-    }
+    };
 
-    function deleteCategory(idx) {
+    window.deleteCategory = async function deleteCategory(idx) {
       categories.splice(idx, 1);
       localStorage.setItem('apexx_nutrition_categories', JSON.stringify(categories));
+      try {
+        await setDoc(doc(db, 'apexx_config', 'categories'), { items: categories });
+      } catch (err) {
+        console.warn('Erro ao remover categoria:', err);
+      }
       renderCategories();
       showToast('Categoria removida.');
-    }
+    };
 
     // Inicialização
     renderProducts();
@@ -904,6 +1036,8 @@
     renderExtraCombos();
     renderBanners();
     renderCategories();
+    loadProductsFromDB();
+    loadPromoAndCombosFromDB();
   </script>
 </body>
 </html>
