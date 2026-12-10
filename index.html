@@ -554,7 +554,7 @@
             <i class="fas fa-shopping-bag text-lg"></i>
           </div>
           <div>
-            <h3 class="font-display font-black uppercase text-xl leading-none">O Seu Pedido</h3>
+            <h3 id="cart-modal-title" class="font-display font-black uppercase text-xl leading-none">O Seu Pedido</h3>
             <span id="modal-item-count" class="text-[11px] text-muted font-medium mt-1 block">0 itens selecionados</span>
           </div>
         </div>
@@ -563,15 +563,63 @@
         </button>
       </div>
 
-      <!-- Lista de Itens do Carrinho com Rolagem Interna -->
-      <div id="cart-items-container" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-3.5 no-scrollbar min-h-[120px]"></div>
+      <!-- Etapa 1: Lista de Itens do Carrinho -->
+      <div id="cart-step-items" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-3.5 no-scrollbar min-h-[120px]"></div>
+
+      <!-- Etapa 2: Dados do Cliente, Entrega e Pagamento -->
+      <div id="cart-step-checkout" class="hidden p-5 sm:p-6 overflow-y-auto flex-1 space-y-3.5 no-scrollbar">
+        <div>
+          <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Nome completo</label>
+          <input
+            id="customer-name"
+            type="text"
+            placeholder="Digite seu nome"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-primary-glow"
+          >
+        </div>
+
+        <div>
+          <label for="customer-address" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Endereço</label>
+          <input
+            id="customer-address"
+            type="text"
+            placeholder="Rua, número, bairro e complemento"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-primary-glow"
+          >
+        </div>
+
+        <div>
+          <label for="delivery-method" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Forma de entrega</label>
+          <select
+            id="delivery-method"
+            onchange="handleDeliveryMethodChange()"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-glow"
+          >
+            <option value="Entrega">Entrega</option>
+            <option value="Retirada no local">Retirada no local</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="payment-method" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Forma de pagamento</label>
+          <select
+            id="payment-method"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-glow"
+          >
+            <option value="PIX">PIX</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+          </select>
+        </div>
+      </div>
 
       <!-- Rodapé da Janela Flutuante -->
       <div class="p-5 sm:p-6 bg-carbon border-t border-white/10 space-y-4 shrink-0 shadow-lg">
         <div class="space-y-2">
           <div class="flex justify-between items-center text-xs text-muted font-medium">
             <span>Entrega / Retirada</span>
-            <span class="text-white font-bold bg-primary/25 border border-primary/40 px-2.5 py-0.5 rounded-full">A combinar</span>
+            <span id="cart-delivery-badge" class="text-white font-bold bg-primary/25 border border-primary/40 px-2.5 py-0.5 rounded-full">A combinar</span>
           </div>
           <div class="flex justify-between items-baseline text-white border-t border-dashed border-white/15 pt-3">
             <span class="font-bold text-sm text-muted">Subtotal acumulado:</span>
@@ -581,12 +629,23 @@
 
         <div id="cart-feedback" class="hidden text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3.5 py-2 text-center"></div>
 
-        <div class="flex flex-col gap-2.5 pt-1">
-          <button onclick="checkoutWhatsApp()" class="w-full rounded-full bg-whatsapp text-carbon font-extrabold py-3.5 px-4 shadow-soft flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all text-sm tracking-wide">
-            <i class="fab fa-whatsapp text-xl"></i> Finalizar Pedido via WhatsApp
+        <!-- Ações da Etapa 1 (Itens) -->
+        <div id="cart-actions-items" class="flex flex-col gap-2.5 pt-1">
+          <button onclick="openCheckoutFormStep()" class="w-full rounded-full bg-whatsapp text-carbon font-extrabold py-3.5 px-4 shadow-soft flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all text-sm tracking-wide">
+            <i class="fas fa-arrow-right"></i> Finalizar Pedido
           </button>
           <button onclick="toggleCartModal()" class="w-full rounded-full bg-white/10 text-white font-bold py-2.5 text-xs text-center hover:bg-white/15 transition-colors">
             Continuar a Escolher
+          </button>
+        </div>
+
+        <!-- Ações da Etapa 2 (Dados + Envio WhatsApp) -->
+        <div id="cart-actions-checkout" class="hidden flex-col gap-2.5 pt-1">
+          <button onclick="checkoutWhatsApp()" class="w-full rounded-full bg-whatsapp text-carbon font-extrabold py-3.5 px-4 shadow-soft flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all text-sm tracking-wide">
+            <i class="fab fa-whatsapp text-xl"></i> Enviar Pedido no WhatsApp
+          </button>
+          <button onclick="backToCartItemsStep()" class="w-full rounded-full bg-white/10 text-white font-bold py-2.5 text-xs text-center hover:bg-white/15 transition-colors">
+            Voltar aos Itens
           </button>
         </div>
       </div>
@@ -928,6 +987,50 @@
       }
     }
 
+    function updateDeliveryBadge() {
+      const deliverySelect = document.getElementById('delivery-method');
+      const badge = document.getElementById('cart-delivery-badge');
+      const checkoutVisible = !document.getElementById('cart-step-checkout')?.classList.contains('hidden');
+      if (!badge) return;
+      badge.textContent = checkoutVisible && deliverySelect ? deliverySelect.value : 'A combinar';
+    }
+
+    window.handleDeliveryMethodChange = function handleDeliveryMethodChange() {
+      clearCartFeedback();
+      updateDeliveryBadge();
+    };
+
+    window.openCheckoutFormStep = function openCheckoutFormStep() {
+      clearCartFeedback();
+      if (cart.length === 0) {
+        showCartFeedback('Adicione pelo menos um produto ao carrinho antes de finalizar.');
+        return;
+      }
+
+      document.getElementById('cart-step-items')?.classList.add('hidden');
+      document.getElementById('cart-step-checkout')?.classList.remove('hidden');
+      document.getElementById('cart-actions-items')?.classList.add('hidden');
+      document.getElementById('cart-actions-checkout')?.classList.remove('hidden');
+
+      const titleEl = document.getElementById('cart-modal-title');
+      if (titleEl) titleEl.textContent = 'Dados do Pedido';
+
+      updateDeliveryBadge();
+    };
+
+    window.backToCartItemsStep = function backToCartItemsStep() {
+      clearCartFeedback();
+      document.getElementById('cart-step-checkout')?.classList.add('hidden');
+      document.getElementById('cart-step-items')?.classList.remove('hidden');
+      document.getElementById('cart-actions-checkout')?.classList.add('hidden');
+      document.getElementById('cart-actions-items')?.classList.remove('hidden');
+
+      const titleEl = document.getElementById('cart-modal-title');
+      if (titleEl) titleEl.textContent = 'O Seu Pedido';
+
+      updateDeliveryBadge();
+    };
+
     window.addToCart = function addToCart(name, price, img) {
       clearCartFeedback();
       const matched = catalogProducts.find((p) => p.name === name || p.displayTitle === name);
@@ -955,7 +1058,7 @@
     };
 
     function updateCartUI() {
-      const container = document.getElementById('cart-items-container');
+      const container = document.getElementById('cart-step-items');
       const totalBadge = document.getElementById('floating-cart-badge');
       const headerBadge = document.getElementById('header-cart-badge');
       const totalPriceEl = document.getElementById('cart-total-price');
@@ -981,6 +1084,7 @@
       totalPriceEl.innerText = `R$ ${totalPrice.toFixed(2).replace('.', ',')}`;
 
       if (cart.length === 0) {
+        backToCartItemsStep();
         container.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center text-muted py-12">
             <div class="w-16 h-16 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-glow mb-3">
@@ -1026,6 +1130,9 @@
       const modal = document.getElementById('cart-modal');
       clearCartFeedback();
       modal.classList.toggle('hidden');
+      if (modal.classList.contains('hidden')) {
+        backToCartItemsStep();
+      }
     };
 
     function openCartModal() {
@@ -1035,8 +1142,26 @@
     }
 
     window.checkoutWhatsApp = function checkoutWhatsApp() {
+      clearCartFeedback();
       if (cart.length === 0) {
         showCartFeedback('Adicione pelo menos um produto ao carrinho antes de finalizar.');
+        return;
+      }
+
+      const customerName = document.getElementById('customer-name')?.value.trim() || '';
+      const customerAddress = document.getElementById('customer-address')?.value.trim() || '';
+      const deliveryMethod = document.getElementById('delivery-method')?.value || 'Entrega';
+      const paymentMethod = document.getElementById('payment-method')?.value || 'PIX';
+
+      if (!customerName) {
+        showCartFeedback('Preencha o seu nome antes de enviar pelo WhatsApp.');
+        document.getElementById('customer-name')?.focus();
+        return;
+      }
+
+      if (!customerAddress) {
+        showCartFeedback('Preencha o endereço ou referência de retirada antes de enviar.');
+        document.getElementById('customer-address')?.focus();
         return;
       }
 
@@ -1046,7 +1171,12 @@
       });
 
       const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      message += `\n*Total: R$ ${totalPrice.toFixed(2).replace('.', ',')}*\n\nAguardo as instruções para pagamento e entrega!`;
+      message += `\n*Total: R$ ${totalPrice.toFixed(2).replace('.', ',')}*\n\n`;
+      message += `*Nome:* ${customerName}\n`;
+      message += `*Endereço:* ${customerAddress}\n`;
+      message += `*Forma de entrega:* ${deliveryMethod}\n`;
+      message += `*Forma de pagamento:* ${paymentMethod}\n\n`;
+      message += "Aguardo a confirmação do pedido!";
 
       const encodedUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(encodedUrl, '_blank', 'noopener,noreferrer');
@@ -1054,6 +1184,9 @@
       cart = [];
       saveCart();
       updateCartUI();
+      if (document.getElementById('customer-name')) document.getElementById('customer-name').value = '';
+      if (document.getElementById('customer-address')) document.getElementById('customer-address').value = '';
+      backToCartItemsStep();
       toggleCartModal();
     };
 
