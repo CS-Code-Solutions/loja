@@ -614,6 +614,7 @@
             onchange="handleDeliveryMethodChange()"
             class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-glow"
           >
+            <option value="A combinar">A combinar</option>
             <option value="Entrega">Entrega</option>
             <option value="Retirada no local">Retirada no local</option>
           </select>
@@ -1169,7 +1170,7 @@
 
       const customerName = document.getElementById('customer-name')?.value.trim() || '';
       const customerAddress = document.getElementById('customer-address')?.value.trim() || '';
-      const deliveryMethod = document.getElementById('delivery-method')?.value || 'Entrega';
+      const deliveryMethod = document.getElementById('delivery-method')?.value || 'A combinar';
       const paymentMethod = document.getElementById('payment-method')?.value || 'PIX';
 
       if (!customerName) {
