@@ -112,22 +112,24 @@
       scrollbar-width: none;
     }
 
-    /* Deslocamento e preenchimento do banner para eliminar faixa lateral escura */
+    /* Mantém todas as bordas do banner visíveis no mobile sem cortar laterais */
     .hero-banner-media {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: left center;
-      transform: translateX(0) scale(1.04);
+      object-fit: contain;
+      object-position: center center;
+      transform: none;
       transform-origin: center center;
+      background-color: #09090b;
     }
 
     @media (min-width: 640px) {
       .hero-banner-media {
+        object-fit: cover;
         object-position: center center;
-        transform: translateX(0) scale(1);
+        transform: none;
       }
     }
 
@@ -567,7 +569,7 @@
         </div>
         <p class="text-xs text-silver/80 font-medium">&copy; 2026 APEXX NUTRITION LTDA | Todos os direitos reservados</p>
         <p class="text-xs text-muted mt-1">
-          <a href="https://cs-code-solutions.github.io/CS-Code-Solutions/" target="_blank" rel="noreferrer" class="hover:underline hover:text-white font-semibold">
+          <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" rel="noreferrer" class="hover:underline hover:text-white font-semibold">
             Powered by CS Code Solutions
           </a>
         </p>
