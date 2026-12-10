@@ -112,6 +112,75 @@
       scrollbar-width: none;
     }
 
+    /* Efeitos nos cards de produtos */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .product-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 30, 66, 0.45);
+      box-shadow: 0 18px 36px -12px rgba(217, 4, 41, 0.35);
+    }
+
+    .product-card .product-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.07);
+    }
+
+    /* Efeitos nas 3 imagens em leque */
+    .fan-card {
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .fan-ready .fan-left {
+      opacity: 1;
+      transform: translateX(0) rotate(-12deg) scale(1);
+      transition-delay: 0.08s;
+    }
+
+    .fan-ready .fan-center {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.16s;
+    }
+
+    .fan-ready .fan-right {
+      opacity: 1;
+      transform: translateX(0) rotate(12deg) scale(1);
+      transition-delay: 0.24s;
+    }
+
+    #fan-showcase:hover .fan-left {
+      transform: translateX(-10px) translateY(-4px) rotate(-16deg) scale(1.03);
+      border-color: rgba(255, 30, 66, 0.4);
+    }
+
+    #fan-showcase:hover .fan-center {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 18px 38px -10px rgba(217, 4, 41, 0.75);
+    }
+
+    #fan-showcase:hover .fan-right {
+      transform: translateX(10px) translateY(-4px) rotate(16deg) scale(1.03);
+      border-color: rgba(255, 30, 66, 0.4);
+    }
+
     /* Blindagem contra seleção de texto e arraste/salvamento de imagens e vídeos */
     body,
     section,
@@ -296,7 +365,7 @@
       </h2>
 
       <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
           <img id="cat-img-pre" src="./1000872566.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pré-Treinos">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -306,7 +375,7 @@
           </div>
         </div>
 
-        <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
           <img id="cat-img-prot" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Proteínas">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -316,7 +385,7 @@
           </div>
         </div>
 
-        <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
           <img id="cat-img-hard" src="./1000872600.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Fórmulas Hardcore">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -326,7 +395,7 @@
           </div>
         </div>
 
-        <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
           <img id="cat-img-combo" src="./1000872592.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Combos">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -363,15 +432,15 @@
   <!-- Seção de Combo Principal e Combos Extras -->
   <section class="px-5 py-10 md:px-10 bg-carbon space-y-8">
     <div class="max-w-6xl mx-auto">
-      <div id="featured-combo-card" class="bg-surface border border-primary/30 rounded-[2rem] overflow-hidden shadow-soft flex flex-col md:flex-row relative">
+      <div id="featured-combo-card" class="reveal-item bg-surface border border-primary/30 rounded-[2rem] overflow-hidden shadow-soft flex flex-col md:flex-row relative">
 
         <div class="absolute top-6 left-6 z-10 bg-gradient-apexx text-white w-20 h-20 rounded-full flex flex-col items-center justify-center rotate-[-12deg] shadow-apexx border border-white/20 font-bold leading-tight">
           <span class="text-[10px] uppercase tracking-wider">Combo</span>
           <span class="text-lg font-display font-black uppercase">Top</span>
         </div>
 
-        <div class="md:w-1/2 h-72 md:h-auto relative bg-steel">
-          <img id="promo-img-el" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-full h-full object-cover" alt="Combo Força Extrema Apexx">
+        <div class="md:w-1/2 h-72 md:h-auto relative bg-steel overflow-hidden group">
+          <img id="promo-img-el" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Combo Força Extrema Apexx">
         </div>
 
         <div class="md:w-1/2 p-8 text-white flex flex-col justify-center">
@@ -407,7 +476,7 @@
       <p class="text-center text-muted mb-10 font-medium">Atendimento direto e agilidade para o seu treino não parar.</p>
 
       <div class="space-y-5 relative">
-        <div class="bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
+        <div class="reveal-item bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
           <span class="absolute -right-3 -top-6 text-[110px] font-display font-black text-primary/15">1</span>
           <div class="w-12 h-12 rounded-full bg-gradient-apexx text-white flex items-center justify-center text-xl shrink-0 relative z-10 shadow-apexx"><i class="fas fa-bolt"></i></div>
           <div class="relative z-10">
@@ -416,7 +485,7 @@
           </div>
         </div>
 
-        <div class="bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
+        <div class="reveal-item bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
           <span class="absolute -right-3 -top-6 text-[110px] font-display font-black text-primary/15">2</span>
           <div class="w-12 h-12 rounded-full bg-gradient-apexx text-white flex items-center justify-center text-xl shrink-0 relative z-10 shadow-apexx"><i class="far fa-comment-dots"></i></div>
           <div class="relative z-10">
@@ -425,7 +494,7 @@
           </div>
         </div>
 
-        <div class="bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
+        <div class="reveal-item bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
           <span class="absolute -right-3 -top-6 text-[110px] font-display font-black text-primary/15">3</span>
           <div class="w-12 h-12 rounded-full bg-gradient-apexx text-white flex items-center justify-center text-xl shrink-0 relative z-10 shadow-apexx"><i class="fab fa-whatsapp"></i></div>
           <div class="relative z-10">
@@ -443,10 +512,10 @@
     <h2 class="text-4xl font-display font-black uppercase text-white mb-4">Identidade forjada no treino</h2>
     <p class="text-muted mb-10 max-w-md mx-auto">A APEXX NUTRITION LTDA reúne suplementação de impacto para atletas e entusiastas que buscam resultados reais.</p>
 
-    <div id="fan-showcase" class="flex justify-center items-center h-56 relative max-w-sm mx-auto">
-      <img id="fan-img-left" src="./1000872568.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute left-2 sm:left-0 -rotate-12 shadow-soft z-10 transition-transform duration-500" alt="Suplemento em destaque 1">
-      <img id="fan-img-center" src="./1000872566.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-40 h-52 object-cover rounded-2xl border border-primary/40 bg-steel relative z-20 shadow-apexx transition-transform duration-500" alt="Suplemento em destaque 2">
-      <img id="fan-img-right" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute right-2 sm:right-0 rotate-12 shadow-soft z-10 transition-transform duration-500" alt="Suplemento em destaque 3">
+    <div id="fan-showcase" class="reveal-item flex justify-center items-center h-56 relative max-w-sm mx-auto cursor-pointer">
+      <img id="fan-img-left" src="./1000872568.jpg" draggable="false" onerror="this.style.opacity='0'" class="fan-card fan-left w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute left-2 sm:left-0 -rotate-12 shadow-soft z-10" alt="Suplemento em destaque 1">
+      <img id="fan-img-center" src="./1000872566.jpg" draggable="false" onerror="this.style.opacity='0'" class="fan-card fan-center w-40 h-52 object-cover rounded-2xl border border-primary/40 bg-steel relative z-20 shadow-apexx" alt="Suplemento em destaque 2">
+      <img id="fan-img-right" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="fan-card fan-right w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute right-2 sm:right-0 rotate-12 shadow-soft z-10" alt="Suplemento em destaque 3">
     </div>
   </section>
 
@@ -561,6 +630,27 @@
     const db = getFirestore(app);
 
     const WHATSAPP_NUMBER = '5551981061618';
+
+    // Observador de revelação em scroll para cards de produtos, categorias e leque
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.id === 'fan-showcase') {
+            entry.target.classList.add('fan-ready');
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+
+    function observeRevealElements() {
+      document.querySelectorAll('.reveal-item').forEach((el) => {
+        if (!el.classList.contains('is-visible')) {
+          revealObserver.observe(el);
+        }
+      });
+    }
 
     // Bloqueio de copiar texto, menu de contexto e arrastar imagens/vídeos
     document.addEventListener('copy', (e) => {
@@ -695,19 +785,20 @@
         return normalizeFilterCategory(p.category) === activeFilter;
       });
 
-      grid.innerHTML = filtered.map((p) => {
+      grid.innerHTML = filtered.map((p, idx) => {
         const title = p.displayTitle || p.name;
         const unit = p.unitLabel || p.category || 'Unidade';
         const priceNum = Number(p.price) || 0;
         const badgeHtml = p.badge
           ? `<span class="absolute top-2.5 left-2.5 bg-gradient-apexx text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-apexx">${p.badge}</span>`
           : '';
+        const delayMs = Math.min(idx * 65, 320);
 
         return `
-          <article class="product-card bg-surface border border-white/10 rounded-[1.5rem] shadow-soft overflow-hidden flex flex-col justify-between">
+          <article style="transition-delay: ${delayMs}ms" class="reveal-item product-card bg-surface border border-white/10 rounded-[1.5rem] shadow-soft overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="relative aspect-[4/5] bg-steel">
-                <img src="${p.img}" draggable="false" onerror="this.style.opacity='0'" class="w-full h-full object-cover" alt="${title}">
+              <div class="relative aspect-[4/5] bg-steel overflow-hidden">
+                <img src="${p.img}" draggable="false" onerror="this.style.opacity='0'" class="product-img w-full h-full object-cover" alt="${title}">
                 ${badgeHtml}
               </div>
               <div class="p-3.5">
@@ -727,6 +818,8 @@
           </article>
         `;
       }).join('');
+
+      observeRevealElements();
     }
 
     document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -761,8 +854,8 @@
         extraContainer.innerHTML = extraCombosState.map((c) => {
           const cPrice = Number(c.price) || 0;
           return `
-            <div class="bg-surface border border-white/10 rounded-[1.75rem] p-4 flex items-center gap-4 shadow-soft">
-              <img src="${c.img || './1000872606.jpg'}" draggable="false" onerror="this.style.opacity='0'" alt="${c.title}" class="w-20 h-20 rounded-2xl object-cover shrink-0 border border-white/10">
+            <div class="reveal-item product-card bg-surface border border-white/10 rounded-[1.75rem] p-4 flex items-center gap-4 shadow-soft">
+              <img src="${c.img || './1000872606.jpg'}" draggable="false" onerror="this.style.opacity='0'" alt="${c.title}" class="product-img w-20 h-20 rounded-2xl object-cover shrink-0 border border-white/10">
               <div class="flex-1 min-w-0">
                 <span class="text-[10px] font-extrabold uppercase bg-primary/20 text-primary-glow px-2.5 py-0.5 rounded-full">Oferta</span>
                 <h3 class="font-display font-extrabold uppercase text-xl text-white truncate mt-1">${c.title}</h3>
@@ -778,6 +871,7 @@
       }
 
       syncVisualSectionsWithData();
+      observeRevealElements();
     }
 
     window.addFeaturedComboToCart = function addFeaturedComboToCart() {
@@ -959,6 +1053,7 @@
     renderCatalog();
     renderPromoAndCombos();
     updateCartUI();
+    observeRevealElements();
     syncWithFirestore();
   </script>
 </body>
