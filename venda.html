@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Code Solutions | Landing Page com Pedido no WhatsApp e Painel de Gestão</title>
+  <meta name="description" content="Tenha sua landing page com carrinho, fechamento via WhatsApp e painel de gestão por R$ 600,00 em valor único, sem mensalidade.">
+  <meta name="theme-color" content="#d90429">
+  <link rel="icon" type="image/png" href="./logoapexx.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Barlow Condensed"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#d90429',
+            'primary-glow': '#ff1e42',
+            'crimson-dark': '#6b0013',
+            carbon: '#09090b',
+            surface: '#121216',
+            steel: '#1d1d24',
+            silver: '#e4e4e7',
+            muted: '#a1a1aa',
+            whatsapp: '#25D366'
+          },
+          boxShadow: {
+            'apexx': '0 14px 32px -10px rgba(217, 4, 41, 0.65)',
+            'soft': '0 12px 35px -12px rgba(0, 0, 0, 0.65)'
+          },
+          backgroundImage: {
+            'gradient-apexx': 'linear-gradient(125deg, #8f0018 0%, #d90429 52%, #ff2a4b 100%)',
+            'gradient-metal-red': 'linear-gradient(145deg, #b90523 0%, #ff2a4b 45%, #7a0014 100%)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .chrome-text {
+      background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 55%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body,
+    section,
+    article,
+    header,
+    footer {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img,
+    svg {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+    }
+  </style>
+</head>
+<body class="bg-carbon text-silver font-sans antialiased overflow-x-clip selection:bg-primary selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-carbon/90 backdrop-blur-md border-b border-white/10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 md:px-10">
+      <a href="#" class="flex flex-col leading-none">
+        <span class="font-display font-black italic text-2xl sm:text-3xl tracking-tight text-white">
+          CS CODE <span class="text-primary-glow">SOLUTIONS</span>
+        </span>
+        <span class="text-[10px] font-bold tracking-[0.22em] text-muted uppercase mt-0.5">
+          Sistemas e Landing Pages
+        </span>
+      </a>
+
+      <a
+        href="https://wa.me/5551981061618?text=Ol%C3%A1%21%20Quero%20contratar%20a%20landing%20page%20com%20pedido%20no%20WhatsApp%20e%20painel%20de%20gest%C3%A3o%20de%20R%24%20600%2C00%20%28valor%20%C3%BAnico%2C%20sem%20mensalidade%29."
+        target="_blank"
+        rel="noreferrer"
+        class="shrink-0 rounded-full bg-gradient-metal-red text-white font-bold px-4 py-2 shadow-apexx border border-primary-glow/60 text-xs sm:text-sm flex items-center gap-2 hover:scale-105 transition-transform"
+      >
+        <i class="fab fa-whatsapp text-sm"></i>
+        <span>Quero a Minha</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a
+    href="https://wa.me/5551981061618?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20a%20landing%20page%20de%20R%24%20600%2C00%20sem%20mensalidade."
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Falar com a CS Code Solutions no WhatsApp"
+    class="fixed bottom-6 right-6 z-50 bg-whatsapp text-carbon w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-soft hover:scale-110 transition-transform"
+  >
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Hero Section -->
+  <section class="relative px-4 pt-12 pb-16 sm:px-6 md:px-10 md:pt-20 md:pb-24 bg-[radial-gradient(circle_at_75%_20%,rgba(217,4,41,0.28),transparent_55%),linear-gradient(180deg,#09090b_0%,#121216_100%)] border-b border-white/10">
+    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-block rounded-full bg-primary/20 border border-primary/40 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-primary-glow">
+          Valor único • Sem mensalidade
+        </span>
+
+        <h1 class="font-display font-black uppercase text-5xl sm:text-6xl md:text-7xl leading-[0.95] text-white">
+          Sua landing page com pedido no <span class="text-primary-glow">WhatsApp</span> e painel de gestão
+        </h1>
+
+        <p class="text-base sm:text-lg text-silver/90 max-w-2xl leading-relaxed">
+          Tenha uma página rápida no formato de vitrine/catálogo onde o cliente escolhe os itens, monta o pedido e envia tudo pronto no seu WhatsApp, com painel para você atualizar produtos, preços e destaques quando quiser.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+          <a
+            href="#investimento"
+            class="rounded-full bg-gradient-apexx text-white font-extrabold uppercase tracking-wide px-7 py-4 shadow-apexx border border-white/15 text-center text-sm hover:scale-[1.02] transition-transform"
+          >
+            Garantir por R$ 600,00
+          </a>
+          <a
+            href="#o-que-inclui"
+            class="rounded-full border border-white/20 bg-white/5 text-white font-bold px-7 py-4 text-center text-sm hover:bg-white/10 transition-colors"
+          >
+            Ver o que está incluído
+          </a>
+        </div>
+      </div>
+
+      <!-- Card Destaque do Valor -->
+      <div id="investimento" class="lg:col-span-5">
+        <div class="bg-surface border border-primary/40 rounded-[2rem] p-6 sm:p-8 shadow-apexx space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-primary-glow bg-primary/15 border border-primary/30 px-3 py-1 rounded-full">
+              Pacote Completo
+            </span>
+            <span class="text-xs font-bold text-whatsapp bg-whatsapp/10 border border-whatsapp/30 px-3 py-1 rounded-full">
+              Zero Mensalidade
+            </span>
+          </div>
+
+          <div>
+            <p class="text-xs uppercase font-bold tracking-wider text-muted">Investimento único</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="font-display font-black text-5xl sm:text-6xl text-white">R$ 600</span>
+              <span class="text-xl font-bold text-primary-glow">,00</span>
+            </div>
+            <p class="text-xs text-muted mt-1">Pagamento único pelo projeto entregue. Sem cobrança mensal da plataforma.</p>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-silver border-t border-white/10 pt-4">
+            <li class="flex items-center gap-2.5">
+              <i class="fas fa-check text-primary-glow text-xs"></i>
+              <span>Landing page completa responsiva (mobile e desktop)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fas fa-check text-primary-glow text-xs"></i>
+              <span>Catálogo com filtros, modal de detalhes e carrinho</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fas fa-check text-primary-glow text-xs"></i>
+              <span>Finalização direta no WhatsApp com resumo do pedido</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fas fa-check text-primary-glow text-xs"></i>
+              <span>Painel de gestão para editar itens, preços e ofertas</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/5551981061618?text=Ol%C3%A1%21%20Quero%20contratar%20o%20pacote%20de%20landing%20page%20com%20WhatsApp%20e%20painel%20de%20gest%C3%A3o%20por%20R%24%20600%2C00%20%28valor%20%C3%BAnico%2C%20sem%20mensalidade%29."
+            target="_blank"
+            rel="noreferrer"
+            class="w-full rounded-full bg-whatsapp text-carbon font-extrabold py-4 px-5 shadow-soft flex items-center justify-center gap-2.5 text-sm hover:scale-[1.02] active:scale-95 transition-transform"
+          >
+            <i class="fab fa-whatsapp text-xl"></i>
+            <span>Contratar Agora no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O que está incluído -->
+  <section id="o-que-inclui" class="px-4 py-16 sm:px-6 md:px-10 bg-carbon">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-10">
+        <p class="font-display italic uppercase tracking-widest text-lg text-primary-glow">Estrutura pronta para vender</p>
+        <h2 class="text-4xl sm:text-5xl font-display font-black uppercase text-white mt-1">
+          Tudo o que entra no seu projeto
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="bg-surface border border-white/10 rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary-glow">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h3 class="font-display font-extrabold uppercase text-2xl text-white">Landing Page</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Página única organizada para apresentar sua marca, categorias, destaques e chamada para ação sem distrações.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-white/10 rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary-glow">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <h3 class="font-display font-extrabold uppercase text-2xl text-white">Carrinho e Filtros</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Seu cliente filtra por categoria, abre os detalhes do produto, ajusta quantidades e acompanha o subtotal.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-white/10 rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary-glow">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <h3 class="font-display font-extrabold uppercase text-2xl text-white">Pedido no WhatsApp</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            O pedido vai montado com itens, quantidades, valor total, dados do cliente, entrega e forma de pagamento.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-white/10 rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary-glow">
+            <i class="fas fa-sliders-h"></i>
+          </div>
+          <h3 class="font-display font-extrabold uppercase text-2xl text-white">Painel de Gestão</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Autonomia para cadastrar ou alterar produtos, valores, descrições e combos sem pagar por cada ajuste simples.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="px-4 py-16 sm:px-6 md:px-10 bg-surface border-t border-white/10">
+    <div class="mx-auto max-w-4xl">
+      <div class="text-center mb-10">
+        <p class="font-display italic uppercase tracking-widest text-lg text-primary-glow">Passo a passo simples</p>
+        <h2 class="text-4xl sm:text-5xl font-display font-black uppercase text-white mt-1">
+          Como funciona na prática
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-carbon border border-white/10 rounded-3xl p-6 flex items-start gap-4">
+          <span class="w-10 h-10 rounded-full bg-gradient-apexx text-white font-display font-black text-xl flex items-center justify-center shrink-0">1</span>
+          <div>
+            <h3 class="font-display font-extrabold uppercase text-2xl text-white">Alinhamos sua marca e catálogo</h3>
+            <p class="text-sm text-muted mt-1">Você envia logotipo, cores, número de WhatsApp e os primeiros produtos ou serviços.</p>
+          </div>
+        </div>
+
+        <div class="bg-carbon border border-white/10 rounded-3xl p-6 flex items-start gap-4">
+          <span class="w-10 h-10 rounded-full bg-gradient-apexx text-white font-display font-black text-xl flex items-center justify-center shrink-0">2</span>
+          <div>
+            <h3 class="font-display font-extrabold uppercase text-2xl text-white">Configuramos página, carrinho e painel</h3>
+            <p class="text-sm text-muted mt-1">Estruturamos a landing page, o fluxo de envio no WhatsApp e o painel de gestão.</p>
+          </div>
+        </div>
+
+        <div class="bg-carbon border border-white/10 rounded-3xl p-6 flex items-start gap-4">
+          <span class="w-10 h-10 rounded-full bg-gradient-apexx text-white font-display font-black text-xl flex items-center justify-center shrink-0">3</span>
+          <div>
+            <h3 class="font-display font-extrabold uppercase text-2xl text-white">Você vende com valor único de R$ 600,00</h3>
+            <p class="text-sm text-muted mt-1">Sem mensalidade para usar a página e o painel, recebendo os pedidos direto no WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-b from-crimson-dark via-surface to-carbon text-white px-5 pt-14 pb-8 border-t border-primary/40">
+    <div class="max-w-xl mx-auto text-center space-y-6">
+      <h2 class="text-4xl sm:text-5xl font-display font-black uppercase italic leading-none">
+        Pronto para tirar do papel por <span class="chrome-text not-italic">R$ 600,00</span>?
+      </h2>
+      <p class="text-sm text-silver/85">
+        Fale direto no WhatsApp e comece com sua landing page e painel de gestão sem mensalidade.
+      </p>
+
+      <a
+        href="https://wa.me/5551981061618?text=Ol%C3%A1%21%20Quero%20fazer%20minha%20landing%20page%20com%20pedido%20no%20WhatsApp%20e%20painel%20de%20gest%C3%A3o%20por%20R%24%20600%2C00%20%28valor%20%C3%BAnico%2C%20sem%20mensalidade%29."
+        target="_blank"
+        rel="noreferrer"
+        class="w-full bg-whatsapp text-carbon rounded-3xl p-4 flex items-center justify-center gap-3 shadow-soft font-display font-black uppercase text-2xl hover:scale-[1.02] transition-transform"
+      >
+        <i class="fab fa-whatsapp text-3xl"></i>
+        <span>Chamar no WhatsApp</span>
+      </a>
+
+      <div class="border-t border-white/15 pt-6 space-y-1">
+        <p class="text-xs text-silver/80 font-medium">&copy; 2026 CS Code Solutions | Todos os direitos reservados</p>
+        <p class="text-xs text-muted">
+          <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" rel="noreferrer" class="hover:underline hover:text-white font-semibold">
+            Powered by CS Code Solutions
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
