@@ -1,13 +1,1293 @@
-/* Mantém largura simétrica nas laterais e encosta o vídeo no topo para reduzir a faixa superior */
-.hero-banner-media {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: top center;
-  transform: translateX(-50%);
-  transform-origin: top center;
-}
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <!-- SEO Principal -->
+  <title>APEXX NUTRITION LTDA | Performance Extrema e Suplementação</title>
+  <meta name="description" content="Suplementos alimentares em pó, pré-treinos de alta intensidade, proteínas e combos para máxima performance. Peça direto no WhatsApp!">
+  <meta name="keywords" content="apexx nutrition, suplementos, pre treino, carnibol, insane ghost, ectoplasma, insane mad, psichotic, bodybuilding">
+  <meta name="author" content="CS Code Solutions">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#d90429">
+  <link rel="canonical" href="https://cs-code-solutions.github.io/apexx-nutrition/">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="APEXX NUTRITION LTDA">
+  <meta property="og:title" content="APEXX NUTRITION LTDA | Força Extrema e Performance Máxima">
+  <meta property="og:description" content="Linha completa de pré-treinos, proteínas e combos com envio rápido. Monte seu pedido e finalize no WhatsApp!">
+  <meta property="og:image" content="./logoapexx.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://cs-code-solutions.github.io/apexx-nutrition/">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="APEXX NUTRITION LTDA">
+  <meta name="twitter:description" content="Suplementos de alta performance e combos exclusivos. Faça seu pedido online!">
+  <meta name="twitter:image" content="./logoapexx.png">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="./logoapexx.png">
+
+  <!-- Fontes do Design System -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Ícones e Animações -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Barlow Condensed"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#d90429',
+            'primary-glow': '#ff1e42',
+            'crimson-dark': '#6b0013',
+            carbon: '#09090b',
+            surface: '#121216',
+            steel: '#1d1d24',
+            silver: '#e4e4e7',
+            muted: '#a1a1aa',
+            whatsapp: '#25D366'
+          },
+          boxShadow: {
+            'apexx': '0 14px 32px -10px rgba(217, 4, 41, 0.65)',
+            'soft': '0 12px 35px -12px rgba(0, 0, 0, 0.65)'
+          },
+          backgroundImage: {
+            'gradient-apexx': 'linear-gradient(125deg, #8f0018 0%, #d90429 52%, #ff2a4b 100%)',
+            'gradient-chrome': 'linear-gradient(180deg, #ffffff 0%, #d4d4d8 52%, #71717a 100%)'
+          },
+          animation: {
+            'spin-slow': 'spin 14s linear infinite',
+            'marquee': 'marquee 20s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .chrome-text {
+      background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 55%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(125deg, #8f0018 0%, #d90429 100%);
+      color: #ffffff;
+      border-color: #ff1e42;
+      box-shadow: 0 12px 28px -10px rgba(217, 4, 41, 0.75);
+    }
+
+    .marquee-container {
+      display: flex;
+      width: 200%;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Mantém largura simétrica nas laterais e encosta o vídeo no topo para reduzir a faixa superior */
+    .hero-banner-media {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top center;
+      transform: translateX(-50%);
+      transform-origin: top center;
+    }
+
+    /* Efeitos nos cards de produtos */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .product-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 30, 66, 0.45);
+      box-shadow: 0 18px 36px -12px rgba(217, 4, 41, 0.35);
+    }
+
+    .product-card .product-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.07);
+    }
+
+    /* Efeitos nas 3 imagens em leque */
+    .fan-card {
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .fan-ready .fan-left {
+      opacity: 1;
+      transform: translateX(0) rotate(-12deg) scale(1);
+      transition-delay: 0.08s;
+    }
+
+    .fan-ready .fan-center {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.16s;
+    }
+
+    .fan-ready .fan-right {
+      opacity: 1;
+      transform: translateX(0) rotate(12deg) scale(1);
+      transition-delay: 0.24s;
+    }
+
+    #fan-showcase:hover .fan-left {
+      transform: translateX(-10px) translateY(-4px) rotate(-16deg) scale(1.03);
+      border-color: rgba(255, 30, 66, 0.4);
+    }
+
+    #fan-showcase:hover .fan-center {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 18px 38px -10px rgba(217, 4, 41, 0.75);
+    }
+
+    #fan-showcase:hover .fan-right {
+      transform: translateX(10px) translateY(-4px) rotate(16deg) scale(1.03);
+      border-color: rgba(255, 30, 66, 0.4);
+    }
+
+    /* Blindagem contra seleção de texto e arraste/salvamento de imagens e vídeos */
+    body,
+    section,
+    article,
+    header,
+    footer {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea,
+    select,
+    [contenteditable="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    img,
+    video,
+    svg {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+    }
+  </style>
+</head>
+<body class="bg-carbon text-silver font-sans antialiased overflow-x-clip selection:bg-primary selection:text-white">
+
+  <!-- Header -->
+  <header id="main-header" class="absolute inset-x-0 top-0 z-50 py-3 transition-all duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 sm:px-6 md:px-10">
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <img
+          src="./logoapexx.png"
+          alt="Logo APEXX NUTRITION LTDA"
+          draggable="false"
+          class="h-14 sm:h-16 md:h-20 w-auto object-contain drop-shadow-[0_4px_14px_rgba(217,4,41,0.45)]"
+          onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+        >
+        <div id="header-logo-fallback" class="hidden flex flex-col leading-none">
+          <span class="font-display font-black italic text-2xl sm:text-3xl tracking-tight text-primary-glow drop-shadow-[0_2px_10px_rgba(255,30,66,0.55)]">
+            APEXX<i class="fas fa-arrow-up text-base ml-0.5 rotate-45"></i>
+          </span>
+          <span class="text-[10px] font-extrabold tracking-[0.28em] chrome-text uppercase">
+            NUTRITION LTDA
+          </span>
+        </div>
+      </a>
+
+      <button
+        onclick="toggleCartModal()"
+        class="shrink-0 rounded-full bg-whatsapp text-carbon font-bold px-3.5 py-1.5 shadow-soft transition-all duration-300 hover:scale-105 flex items-center gap-1.5 text-xs relative mr-1"
+      >
+        <i class="fas fa-shopping-basket text-xs"></i>
+        <span>Ver Pedido</span>
+        <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center border border-carbon">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Botão Flutuante do Carrinho (Inferior Esquerdo) -->
+  <button
+    onclick="toggleCartModal()"
+    aria-label="Abrir carrinho"
+    class="fixed bottom-6 left-6 z-50 bg-gradient-apexx text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-apexx border border-white/15 hover:scale-110 transition-transform"
+  >
+    <i class="fas fa-shopping-bag"></i>
+    <span id="floating-cart-badge" class="hidden absolute -top-1 -right-1 bg-whatsapp text-carbon text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center border-2 border-carbon">0</span>
+  </button>
+
+  <!-- Botão Flutuante WhatsApp (Inferior Direito) -->
+  <a
+    href="https://wa.me/5551981061618"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-6 right-6 z-50 bg-whatsapp text-carbon w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-soft hover:scale-110 transition-transform"
+  >
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Hero Section -->
+  <section class="relative isolate w-full max-w-full h-[92svh] min-h-[620px] overflow-hidden bg-carbon text-white">
+    <video
+      id="hero-video"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+      disablePictureInPicture
+      controlsList="nodownload noplaybackrate"
+      class="hero-banner-media z-[1] pointer-events-none"
+    >
+      <source src="./banner.mp4" type="video/mp4">
+    </video>
+
+    <div id="hero-fallback-bg" class="hidden hero-banner-media z-[1] bg-[radial-gradient(circle_at_65%_35%,rgba(217,4,41,0.34),transparent_58%),linear-gradient(135deg,#09090b_0%,#18181b_55%,#2a040b_100%)]"></div>
+
+    <!-- Selo Giratório Metálico -->
+    <div class="absolute right-4 top-20 sm:right-6 sm:top-28 z-[3] block">
+      <div class="relative h-20 w-20 sm:h-28 sm:w-28 md:h-36 md:w-36 flex items-center justify-center rounded-full bg-surface/75 backdrop-blur-sm border border-primary/40 shadow-apexx">
+        <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full animate-spin-slow">
+          <defs>
+            <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+          </defs>
+          <text class="fill-silver font-sans text-[8.5px] font-extrabold uppercase tracking-[0.19em]">
+            <textPath href="#circlePath">
+              apexx nutrition • força extrema •
+            </textPath>
+          </text>
+        </svg>
+        <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-gradient-apexx flex items-center justify-center text-white relative z-10 shadow-inner">
+          <i class="fas fa-bolt text-base sm:text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-[3] mx-auto flex h-full w-full max-w-6xl flex-col justify-end px-5 pb-12 sm:pb-14">
+      <div class="flex flex-col items-start gap-2.5">
+        <a href="#catalogo" class="rounded-full bg-gradient-apexx text-white font-bold px-6 py-3 shadow-apexx border border-white/15 transition-all duration-300 text-sm hover:-translate-y-0.5">
+          Ver Suplementos & Pedir
+        </a>
+        <a href="https://wa.me/5551981061618" target="_blank" rel="noreferrer" class="rounded-full border border-white/25 bg-white/10 text-white font-semibold px-6 py-3 backdrop-blur-md transition-all duration-300 text-sm hover:bg-white/20">
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee subindo para cobrir a faixa na parte inferior do banner -->
+  <div class="relative z-20 -rotate-2 -mx-4 -mt-8 -mb-2 bg-gradient-apexx text-white overflow-hidden py-3.5 shadow-apexx border-y border-white/20">
+    <div class="animate-marquee marquee-container font-display font-black uppercase italic text-base md:text-lg tracking-wider">
+      <span class="mx-4 flex items-center gap-4 whitespace-nowrap">
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Carnibol</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Insane Ghost</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Psichotic Dragon</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Insane Mad</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Ectoplasma</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Demon Black</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Força Extrema</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Carnibol</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Insane Ghost</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Psichotic Dragon</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Insane Mad</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Ectoplasma</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Demon Black</span>
+        <span class="text-white/80 text-xl not-italic">✦</span> <span>Força Extrema</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Categorias -->
+  <section class="px-5 py-16 md:px-10 bg-carbon">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-display italic uppercase tracking-widest text-lg text-primary-glow mb-1">linha completa de alta intensidade</p>
+      <h2 class="text-4xl sm:text-5xl font-display font-black uppercase leading-none mb-8 text-white">
+        Do pré-treino<br>ao pós, <span class="text-primary-glow">tudo para<br>sua evolução</span>
+      </h2>
+
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-pre" src="./1000872566.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pré-Treinos">
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-bolt"></i></div>
+            <h3 class="font-display font-extrabold uppercase text-xl leading-tight">Pré-Treinos</h3>
+            <p class="text-[11px] text-muted mt-1 line-clamp-2">Foco intenso e explosão de energia</p>
+          </div>
+        </div>
+
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-prot" src="./1000872606.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Proteínas">
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-dumbbell"></i></div>
+            <h3 class="font-display font-extrabold uppercase text-xl leading-tight">Proteínas</h3>
+            <p class="text-[11px] text-muted mt-1 line-clamp-2">Construção muscular e recuperação</p>
+          </div>
+        </div>
+
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-hard" src="./1000872600.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Fórmulas Hardcore">
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-fire-alt"></i></div>
+            <h3 class="font-display font-extrabold uppercase text-xl leading-tight">Hardcore</h3>
+            <p class="text-[11px] text-muted mt-1 line-clamp-2">Fórmulas concentradas em pó</p>
+          </div>
+        </div>
+
+        <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-combo" src="./1000872592.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Combos">
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-trophy"></i></div>
+            <h3 class="font-display font-extrabold uppercase text-xl leading-tight">Combos</h3>
+            <p class="text-[11px] text-muted mt-1 line-clamp-2">Kits completos para alta performance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo Section -->
+  <section id="catalogo" class="px-5 py-10 md:px-10 bg-carbon">
+    <div class="mx-auto max-w-6xl">
+      <div class="text-center mb-6">
+        <p class="font-display italic uppercase tracking-widest text-lg text-primary-glow">catálogo oficial</p>
+        <h2 class="text-4xl sm:text-5xl font-display font-black uppercase text-white">Escolha seu suplemento</h2>
+      </div>
+
+      <!-- Filtros -->
+      <div id="catalog-filters" class="flex gap-2 overflow-x-auto pb-4 md:justify-center no-scrollbar">
+        <button data-filter="todos" class="filter-btn active shrink-0 rounded-full border border-primary/40 bg-surface text-silver px-6 py-1.5 text-sm font-bold transition-all">Todos</button>
+        <button data-filter="pre-treino" class="filter-btn shrink-0 rounded-full border border-white/10 bg-surface text-silver px-6 py-1.5 text-sm font-bold hover:border-primary/50 transition-all">Pré-Treinos</button>
+        <button data-filter="proteina" class="filter-btn shrink-0 rounded-full border border-white/10 bg-surface text-silver px-6 py-1.5 text-sm font-bold hover:border-primary/50 transition-all">Proteínas</button>
+        <button data-filter="combos" class="filter-btn shrink-0 rounded-full border border-white/10 bg-surface text-silver px-6 py-1.5 text-sm font-bold hover:border-primary/50 transition-all">Combos</button>
+      </div>
+
+      <!-- Grid de Produtos -->
+      <div id="products-grid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3 mt-4"></div>
+    </div>
+  </section>
+
+  <!-- Seção de Combo Principal e Combos Extras -->
+  <section class="px-5 py-10 md:px-10 bg-carbon space-y-8">
+    <div class="max-w-6xl mx-auto">
+      <div id="featured-combo-card" class="reveal-item bg-surface border border-primary/30 rounded-[2rem] overflow-hidden shadow-soft flex flex-col md:flex-row relative">
+
+        <div class="absolute top-6 left-6 z-10 bg-gradient-apexx text-white w-20 h-20 rounded-full flex flex-col items-center justify-center rotate-[-12deg] shadow-apexx border border-white/20 font-bold leading-tight">
+          <span class="text-[10px] uppercase tracking-wider">Combo</span>
+          <span class="text-lg font-display font-black uppercase">Top</span>
+        </div>
+
+        <div class="md:w-1/2 h-72 md:h-auto relative bg-steel overflow-hidden group flex items-center justify-center">
+          <img src="./logoapexx.png" draggable="false" alt="" class="w-28 opacity-20 object-contain pointer-events-none">
+          <img id="promo-img-el" src="./1000872606.jpg" draggable="false" onerror="handleImageFallback(this)" class="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-700" alt="Combo Força Extrema Apexx">
+        </div>
+
+        <div class="md:w-1/2 p-8 text-white flex flex-col justify-center">
+          <span class="bg-primary/20 border border-primary/40 text-primary-glow px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest w-fit">Oferta Especial</span>
+          <h2 id="promo-title-el" class="font-display font-black uppercase italic text-4xl sm:text-5xl chrome-text mt-3 mb-5">Combo Força Extrema!</h2>
+
+          <div class="bg-carbon/80 border border-white/10 rounded-2xl p-4 mb-3">
+            <p id="promo-items-el" class="text-xs text-muted uppercase font-bold tracking-wider">Carnibol + Insane Ghost</p>
+            <p id="promo-price-el" class="text-2xl font-display font-black text-primary-glow mt-1">R$ 259,90 <span class="text-xs font-sans font-normal text-muted">à vista ou no pix</span></p>
+          </div>
+
+          <div class="bg-carbon/80 border border-white/10 rounded-2xl p-4 mb-6">
+            <p class="text-xs text-muted uppercase font-bold tracking-wider">Benefícios da linha</p>
+            <p id="promo-benefit-el" class="text-sm font-bold text-white mt-1">Força extrema, foco intenso e máxima performance</p>
+          </div>
+
+          <button id="promo-add-btn" onclick="addFeaturedComboToCart()" class="block text-center w-full rounded-full bg-gradient-apexx text-white font-extrabold uppercase tracking-wide py-4 shadow-apexx border border-white/15 transition-all duration-300 hover:scale-[1.02]">
+            Adicionar Combo ao Carrinho
+          </button>
+        </div>
+      </div>
+
+      <!-- Combos Extras Cadastrados no Admin -->
+      <div id="extra-combos-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
+    </div>
+  </section>
+
+  <!-- Como Pedir -->
+  <section class="bg-surface border-t border-white/10 px-5 py-16 md:px-10 rounded-t-[3rem]">
+    <div class="max-w-xl mx-auto">
+      <p class="font-display italic uppercase tracking-widest text-lg text-primary-glow mb-1 text-center">simples e rápido</p>
+      <h2 class="text-4xl font-display font-black uppercase leading-tight text-center text-white mb-4">Como garantir seu pedido</h2>
+      <p class="text-center text-muted mb-10 font-medium">Atendimento direto e agilidade para o seu treino não parar.</p>
+
+      <div class="space-y-5 relative">
+        <div class="reveal-item bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
+          <span class="absolute -right-3 -top-6 text-[110px] font-display font-black text-primary/15">1</span>
+          <div class="w-12 h-12 rounded-full bg-gradient-apexx text-white flex items-center justify-center text-xl shrink-0 relative z-10 shadow-apexx"><i class="fas fa-bolt"></i></div>
+          <div class="relative z-10">
+            <h3 class="font-display font-extrabold uppercase text-2xl text-white mb-1">Escolha</h3>
+            <p class="text-muted text-sm">Adicione os suplementos ou combos desejados ao carrinho.</p>
+          </div>
+        </div>
+
+        <div class="reveal-item bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
+          <span class="absolute -right-3 -top-6 text-[110px] font-display font-black text-primary/15">2</span>
+          <div class="w-12 h-12 rounded-full bg-gradient-apexx text-white flex items-center justify-center text-xl shrink-0 relative z-10 shadow-apexx"><i class="far fa-comment-dots"></i></div>
+          <div class="relative z-10">
+            <h3 class="font-display font-extrabold uppercase text-2xl text-white mb-1">Confira seu Pedido</h3>
+            <p class="text-muted text-sm">Ajuste quantidades e confira o subtotal na janela do carrinho.</p>
+          </div>
+        </div>
+
+        <div class="reveal-item bg-carbon border border-white/10 rounded-3xl p-6 shadow-soft flex items-start gap-4 relative overflow-hidden">
+          <span class="absolute -right-3 -top-6 text-[110px] font-display font-black text-primary/15">3</span>
+          <div class="w-12 h-12 rounded-full bg-gradient-apexx text-white flex items-center justify-center text-xl shrink-0 relative z-10 shadow-apexx"><i class="fab fa-whatsapp"></i></div>
+          <div class="relative z-10">
+            <h3 class="font-display font-extrabold uppercase text-2xl text-white mb-1">Envie via WhatsApp</h3>
+            <p class="text-muted text-sm">Finalize enviando a lista completa com 1 clique para atendimento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre a APEXX NUTRITION (3 Imagens em Estilo Leque) -->
+  <section class="bg-carbon px-5 py-16 text-center border-t border-white/5">
+    <p class="font-display italic uppercase tracking-widest text-lg text-primary-glow mb-1">alta performance</p>
+    <h2 class="text-4xl font-display font-black uppercase text-white mb-4">Identidade forjada no treino</h2>
+    <p class="text-muted mb-10 max-w-md mx-auto">A APEXX NUTRITION LTDA reúne suplementação de impacto para atletas e entusiastas que buscam resultados reais.</p>
+
+    <div id="fan-showcase" class="reveal-item flex justify-center items-center h-56 relative max-w-sm mx-auto cursor-pointer">
+      <img id="fan-img-left" src="./1000872568.jpg" draggable="false" onerror="handleImageFallback(this)" class="fan-card fan-left w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute left-2 sm:left-0 -rotate-12 shadow-soft z-10" alt="Suplemento em destaque 1">
+      <img id="fan-img-center" src="./1000872566.jpg" draggable="false" onerror="handleImageFallback(this)" class="fan-card fan-center w-40 h-52 object-cover rounded-2xl border border-primary/40 bg-steel relative z-20 shadow-apexx" alt="Suplemento em destaque 2">
+      <img id="fan-img-right" src="./1000872606.jpg" draggable="false" onerror="handleImageFallback(this)" class="fan-card fan-right w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute right-2 sm:right-0 rotate-12 shadow-soft z-10" alt="Suplemento em destaque 3">
+    </div>
+  </section>
+
+  <!-- Contato & Footer -->
+  <footer class="bg-gradient-to-b from-crimson-dark via-surface to-carbon text-white px-5 pt-16 pb-8 rounded-t-[3rem] border-t border-primary/40">
+    <div class="max-w-md mx-auto">
+      <h2 class="text-5xl font-display font-black uppercase italic leading-none mb-4 text-center">Pronto para o próximo nível?<br><span class="chrome-text not-italic">Chama a gente!</span></h2>
+      <p class="text-center text-silver/85 mb-8">Faça seu pedido ou tire suas dúvidas agora mesmo pelo WhatsApp.</p>
+
+      <a href="https://wa.me/5551981061618" target="_blank" rel="noreferrer" class="w-full bg-whatsapp text-carbon rounded-3xl p-5 flex items-center gap-4 shadow-soft mb-4 hover:scale-[1.02] transition-transform">
+        <i class="fab fa-whatsapp text-4xl"></i>
+        <span class="font-display font-black uppercase text-2xl">WhatsApp</span>
+      </a>
+
+      <a href="https://www.instagram.com/apexx.nutrition?lqvp=MTczb2x4Ym5jYnIzZg==" target="_blank" rel="noreferrer" class="w-full bg-carbon/90 border border-white/15 text-white rounded-3xl p-5 flex items-center gap-4 shadow-soft mb-12 hover:border-primary/50 transition-colors">
+        <i class="fab fa-instagram text-primary-glow text-2xl"></i>
+        <div>
+          <p class="text-[10px] font-bold text-muted tracking-widest uppercase">INSTAGRAM</p>
+          <p class="font-bold">@apexx.nutrition</p>
+        </div>
+      </a>
+
+      <!-- Rodapé com Logo Limpo -->
+      <div class="text-center border-t border-white/15 pt-8 mt-4">
+        <img
+          src="./logoapexx.png"
+          draggable="false"
+          class="h-16 w-auto mx-auto object-contain mb-4"
+          alt="Logo Rodapé APEXX NUTRITION LTDA"
+          onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+        >
+        <div id="footer-logo-fallback" class="hidden mb-4">
+          <span class="font-display font-black italic text-2xl text-primary-glow">APEXX NUTRITION LTDA</span>
+        </div>
+        <p class="text-xs text-silver/80 font-medium">&copy; 2026 APEXX NUTRITION LTDA | Todos os direitos reservados</p>
+        <p class="text-xs text-muted mt-1">
+          <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" rel="noreferrer" class="hover:underline hover:text-white font-semibold">
+            Powered by CS Code Solutions
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Janela Flutuante com Bordas Arredondadas -->
+  <div id="cart-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-all duration-300">
+    <div class="w-full max-w-md bg-surface text-silver max-h-[85vh] rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden border border-white/15">
+
+      <!-- Cabeçalho do Carrinho Flutuante -->
+      <div class="bg-carbon text-white p-5 sm:p-6 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center text-primary-glow border border-primary/30 shadow-inner">
+            <i class="fas fa-shopping-bag text-lg"></i>
+          </div>
+          <div>
+            <h3 id="cart-modal-title" class="font-display font-black uppercase text-xl leading-none">O Seu Pedido</h3>
+            <span id="modal-item-count" class="text-[11px] text-muted font-medium mt-1 block">0 itens selecionados</span>
+          </div>
+        </div>
+        <button onclick="toggleCartModal()" aria-label="Fechar carrinho" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all active:scale-95 shadow-sm">
+          <i class="fas fa-times text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Etapa 1: Lista de Itens do Carrinho -->
+      <div id="cart-step-items" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-3.5 no-scrollbar min-h-[120px]"></div>
+
+      <!-- Etapa 2: Dados do Cliente, Entrega e Pagamento -->
+      <div id="cart-step-checkout" class="hidden p-5 sm:p-6 overflow-y-auto flex-1 space-y-3.5 no-scrollbar">
+        <div>
+          <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Nome completo</label>
+          <input
+            id="customer-name"
+            type="text"
+            placeholder="Digite seu nome"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-primary-glow"
+          >
+        </div>
+
+        <div>
+          <label for="customer-address" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Endereço</label>
+          <input
+            id="customer-address"
+            type="text"
+            placeholder="Rua, número, bairro e complemento"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-primary-glow"
+          >
+        </div>
+
+        <div>
+          <label for="delivery-method" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Forma de entrega</label>
+          <select
+            id="delivery-method"
+            onchange="handleDeliveryMethodChange()"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-glow"
+          >
+            <option value="A combinar">A combinar</option>
+            <option value="Entrega">Entrega</option>
+            <option value="Retirada no local">Retirada no local</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="payment-method" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Forma de pagamento</label>
+          <select
+            id="payment-method"
+            class="w-full rounded-2xl bg-carbon border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-primary-glow"
+          >
+            <option value="PIX">PIX</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Rodapé da Janela Flutuante -->
+      <div class="p-5 sm:p-6 bg-carbon border-t border-white/10 space-y-4 shrink-0 shadow-lg">
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs text-muted font-medium">
+            <span>Entrega / Retirada</span>
+            <span id="cart-delivery-badge" class="text-white font-bold bg-primary/25 border border-primary/40 px-2.5 py-0.5 rounded-full">A combinar</span>
+          </div>
+          <div class="flex justify-between items-baseline text-white border-t border-dashed border-white/15 pt-3">
+            <span class="font-bold text-sm text-muted">Subtotal acumulado:</span>
+            <span id="cart-total-price" class="font-display font-black text-2xl text-primary-glow">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div id="cart-feedback" class="hidden text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3.5 py-2 text-center"></div>
+
+        <!-- Ações da Etapa 1 (Itens) -->
+        <div id="cart-actions-items" class="flex flex-col gap-2.5 pt-1">
+          <button onclick="openCheckoutFormStep()" class="w-full rounded-full bg-whatsapp text-carbon font-extrabold py-3.5 px-4 shadow-soft flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all text-sm tracking-wide">
+            <i class="fas fa-arrow-right"></i> Finalizar Pedido
+          </button>
+          <button onclick="toggleCartModal()" class="w-full rounded-full bg-white/10 text-white font-bold py-2.5 text-xs text-center hover:bg-white/15 transition-colors">
+            Continuar a Escolher
+          </button>
+        </div>
+
+        <!-- Ações da Etapa 2 (Dados + Envio WhatsApp) -->
+        <div id="cart-actions-checkout" class="hidden flex-col gap-2.5 pt-1">
+          <button onclick="checkoutWhatsApp()" class="w-full rounded-full bg-whatsapp text-carbon font-extrabold py-3.5 px-4 shadow-soft flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all text-sm tracking-wide">
+            <i class="fab fa-whatsapp text-xl"></i> Enviar Pedido no WhatsApp
+          </button>
+          <button onclick="backToCartItemsStep()" class="w-full rounded-full bg-white/10 text-white font-bold py-2.5 text-xs text-center hover:bg-white/15 transition-colors">
+            Voltar aos Itens
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, getDocs, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    AOS.init({ once: true, offset: 30, duration: 800, easing: 'ease-out-cubic' });
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyANIt4z4_pLniVfRWkqiF2_4RhJCN-wKSQ",
+      authDomain: "loja-ac1e6.firebaseapp.com",
+      projectId: "loja-ac1e6",
+      storageBucket: "loja-ac1e6.firebasestorage.app",
+      messagingSenderId: "29085244593",
+      appId: "1:29085244593:web:a36aa2707bd29895965690"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const WHATSAPP_NUMBER = '5551981061618';
+
+    window.handleImageFallback = function handleImageFallback(imgEl) {
+      if (!imgEl) return;
+      if (!imgEl.dataset.fallbackApplied) {
+        imgEl.dataset.fallbackApplied = 'true';
+        imgEl.src = './logoapexx.png';
+        imgEl.classList.remove('object-cover');
+        imgEl.classList.add('object-contain', 'p-6', 'opacity-45');
+        return;
+      }
+      imgEl.style.opacity = '0';
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.id === 'fan-showcase') {
+            entry.target.classList.add('fan-ready');
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+
+    function observeRevealElements() {
+      document.querySelectorAll('.reveal-item').forEach((el) => {
+        if (!el.classList.contains('is-visible')) {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    document.addEventListener('copy', (e) => {
+      const target = e.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+      e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      const target = e.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+      if (target && (target.closest('img') || target.closest('video') || target.closest('section') || target.closest('article'))) {
+        e.preventDefault();
+      }
+    });
+
+    const heroVideo = document.getElementById('hero-video');
+    const heroFallbackBg = document.getElementById('hero-fallback-bg');
+
+    function showHeroFallback() {
+      if (heroVideo) heroVideo.classList.add('hidden');
+      if (heroFallbackBg) heroFallbackBg.classList.remove('hidden');
+    }
+
+    if (heroVideo) {
+      heroVideo.addEventListener('ended', () => {
+        if (Number.isFinite(heroVideo.duration) && heroVideo.duration > 0) {
+          heroVideo.currentTime = Math.max(0, heroVideo.duration - 0.04);
+        }
+        heroVideo.pause();
+      }, { once: true });
+
+      heroVideo.addEventListener('error', showHeroFallback, { once: true });
+
+      const firstSource = heroVideo.querySelector('source');
+      if (firstSource) {
+        firstSource.addEventListener('error', () => {
+          if (heroVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+            showHeroFallback();
+          }
+        }, { once: true });
+      }
+    }
+
+    const fallbackProducts = [
+      { name: 'Carnibol Beef Protein (300g)', displayTitle: 'Carnibol Beef Protein', unitLabel: 'Pote 300g', price: 139.90, category: 'proteina', desc: 'Suplemento alimentar em pó. Força extrema, construção muscular e performance máxima.', img: './1000872606.jpg', badge: 'Mais pedido' },
+      { name: 'Insane Ghost (350g)', displayTitle: 'Insane Ghost', unitLabel: 'Caixa 350g', price: 149.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', img: './1000872566.jpg', badge: 'Apexx' },
+      { name: 'Psichotic Dragon', displayTitle: 'Psichotic Dragon', unitLabel: 'Pote em pó', price: 144.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó de alta potência. Mais energia, foco intenso e performance máxima.', img: './1000872600.jpg', badge: '' },
+      { name: 'Ectoplasma Super Power', displayTitle: 'Ectoplasma Super Power', unitLabel: 'Pote em pó', price: 134.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó. Mais energia, foco intenso e performance máxima.', img: './1000872592.jpg', badge: 'Favorito' },
+      { name: 'Insane Mad (350g)', displayTitle: 'Insane Mad', unitLabel: 'Caixa 350g', price: 139.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', img: './1000872568.jpg', badge: '' },
+      { name: 'Psichotic Demon Black (150g)', displayTitle: 'Psichotic Demon Black', unitLabel: 'Pote 150g', price: 119.90, category: 'combos', desc: 'Suplemento alimentar em pó 150g. Mais energia, foco intenso e performance máxima.', img: './1000872590.jpg', badge: '' }
+    ];
+
+    function normalizeFilterCategory(cat = '') {
+      const lower = cat.toLowerCase();
+      if (lower.includes('pré') || lower.includes('pre')) return 'pre-treino';
+      if (lower.includes('prote')) return 'proteina';
+      if (lower.includes('combo')) return 'combos';
+      return lower || 'todos';
+    }
+
+    function isValidImageSource(src) {
+      return typeof src === 'string' && src.trim().length > 4;
+    }
+
+    let catalogProducts = JSON.parse(localStorage.getItem('apexx_nutrition_products')) || fallbackProducts;
+    let activeFilter = 'todos';
+
+    let promoState = {
+      title: 'Combo Força Extrema!',
+      items: 'Carnibol + Insane Ghost',
+      benefit: 'Força extrema, foco intenso e máxima performance',
+      p2: '259.90',
+      img: './1000872606.jpg',
+      active: true,
+      ...(JSON.parse(localStorage.getItem('apexx_nutrition_promo')) || {})
+    };
+
+    let extraCombosState = (JSON.parse(localStorage.getItem('apexx_nutrition_extra_combos')) || []).map(c => ({
+      ...c,
+      active: c.active !== false
+    }));
+
+    function setSafeImageSrc(imgEl, src) {
+      if (!imgEl) return;
+      const targetSrc = isValidImageSource(src) ? src.trim() : './logoapexx.png';
+      delete imgEl.dataset.fallbackApplied;
+      imgEl.classList.remove('object-contain', 'p-6', 'opacity-45');
+      imgEl.classList.add('object-cover');
+      imgEl.style.opacity = '1';
+      imgEl.onerror = () => window.handleImageFallback(imgEl);
+      imgEl.src = targetSrc;
+    }
+
+    function syncVisualSectionsWithData() {
+      const activeExtraCombos = extraCombosState.filter(c => c.active !== false);
+      const validImgs = [
+        ...catalogProducts.map(p => p.img).filter(isValidImageSource),
+        promoState?.active !== false && isValidImageSource(promoState?.img) ? promoState.img : null,
+        ...activeExtraCombos.map(c => c.img).filter(isValidImageSource)
+      ].filter(Boolean);
+
+      const firstPre = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'pre-treino' && isValidImageSource(p.img))?.img;
+      const firstProt = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'proteina' && isValidImageSource(p.img))?.img;
+      const firstHard = catalogProducts.find(p => (p.category || '').toLowerCase().includes('hard') && isValidImageSource(p.img))?.img;
+      const firstCombo = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'combos' && isValidImageSource(p.img))?.img
+        || (promoState?.active !== false ? promoState?.img : activeExtraCombos[0]?.img);
+
+      setSafeImageSrc(document.getElementById('cat-img-pre'), firstPre || validImgs[0]);
+      setSafeImageSrc(document.getElementById('cat-img-prot'), firstProt || validImgs[1] || validImgs[0]);
+      setSafeImageSrc(document.getElementById('cat-img-hard'), firstHard || validImgs[2] || validImgs[0]);
+      setSafeImageSrc(document.getElementById('cat-img-combo'), firstCombo || validImgs[0]);
+
+      const fanPool = [...validImgs];
+      if (fanPool.length === 1) {
+        fanPool.push(fanPool[0], fanPool[0]);
+      } else if (fanPool.length === 2) {
+        fanPool.push(fanPool[0]);
+      }
+
+      setSafeImageSrc(document.getElementById('fan-img-left'), fanPool[0]);
+      setSafeImageSrc(document.getElementById('fan-img-center'), fanPool[1] || fanPool[0]);
+      setSafeImageSrc(document.getElementById('fan-img-right'), fanPool[2] || fanPool[0]);
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+
+      const filtered = catalogProducts.filter((p) => {
+        if (activeFilter === 'todos') return true;
+        return normalizeFilterCategory(p.category) === activeFilter;
+      });
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const title = p.displayTitle || p.name;
+        const unit = p.unitLabel || p.category || 'Unidade';
+        const priceNum = Number(p.price) || 0;
+        const imgSrc = isValidImageSource(p.img) ? p.img.trim() : './logoapexx.png';
+        const badgeHtml = p.badge
+          ? `<span class="absolute top-2.5 left-2.5 bg-gradient-apexx text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-apexx">${p.badge}</span>`
+          : '';
+        const delayMs = Math.min(idx * 65, 320);
+
+        return `
+          <article style="transition-delay: ${delayMs}ms" class="reveal-item product-card bg-surface border border-white/10 rounded-[1.5rem] shadow-soft overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[4/5] bg-steel overflow-hidden flex items-center justify-center">
+                <img src="./logoapexx.png" draggable="false" alt="" class="w-20 opacity-20 object-contain pointer-events-none">
+                <img src="${imgSrc}" draggable="false" onerror="handleImageFallback(this)" class="product-img w-full h-full object-cover absolute inset-0" alt="${title}">
+                ${badgeHtml}
+              </div>
+              <div class="p-3.5">
+                <h3 class="font-display font-extrabold uppercase text-lg leading-tight text-white">${title}</h3>
+                <p class="text-[11px] text-muted mt-1 line-clamp-2 leading-tight">${p.desc || ''}</p>
+              </div>
+            </div>
+            <div class="p-3.5 pt-0">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs text-muted font-medium">${unit}</span>
+                <span class="text-base font-black text-primary-glow">R$ ${priceNum.toFixed(2).replace('.', ',')}</span>
+              </div>
+              <button onclick="addToCart('${String(p.name).replace(/'/g, "\\'")}', ${priceNum}, '${String(imgSrc).replace(/'/g, "\\'")}')" class="w-full rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase tracking-wide py-2.5 flex items-center justify-center gap-1.5 shadow-apexx border border-white/10 hover:scale-[1.02] active:scale-95 transition-transform">
+                <i class="fas fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      observeRevealElements();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    function renderPromoAndCombos() {
+      const featuredCard = document.getElementById('featured-combo-card');
+      const isPromoActive = promoState?.active !== false;
+
+      if (featuredCard) {
+        featuredCard.classList.toggle('hidden', !isPromoActive);
+      }
+
+      if (isPromoActive) {
+        const titleEl = document.getElementById('promo-title-el');
+        const itemsEl = document.getElementById('promo-items-el');
+        const benefitEl = document.getElementById('promo-benefit-el');
+        const priceEl = document.getElementById('promo-price-el');
+        const imgEl = document.getElementById('promo-img-el');
+
+        const priceNum = Number(promoState.p2) || 259.90;
+        if (titleEl) titleEl.textContent = promoState.title || 'Combo Força Extrema!';
+        if (itemsEl) itemsEl.textContent = promoState.items || 'Carnibol + Insane Ghost';
+        if (benefitEl) benefitEl.textContent = promoState.benefit || 'Força extrema, foco intenso e máxima performance';
+        if (priceEl) {
+          priceEl.innerHTML = `R$ ${priceNum.toFixed(2).replace('.', ',')} <span class="text-xs font-sans font-normal text-muted">à vista ou no pix</span>`;
+        }
+        if (imgEl) {
+          setSafeImageSrc(imgEl, promoState.img);
+        }
+      }
+
+      const extraContainer = document.getElementById('extra-combos-container');
+      if (extraContainer) {
+        const activeCombos = extraCombosState.filter(c => c.active !== false);
+        extraContainer.innerHTML = activeCombos.map((c) => {
+          const cPrice = Number(c.price) || 0;
+          const cImg = isValidImageSource(c.img) ? c.img.trim() : './logoapexx.png';
+          return `
+            <div class="reveal-item product-card bg-surface border border-white/10 rounded-[1.75rem] p-4 flex items-center gap-4 shadow-soft">
+              <div class="w-20 h-20 rounded-2xl bg-steel overflow-hidden shrink-0 border border-white/10 relative flex items-center justify-center">
+                <img src="${cImg}" draggable="false" onerror="handleImageFallback(this)" alt="${c.title}" class="product-img w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-[10px] font-extrabold uppercase bg-primary/20 text-primary-glow px-2.5 py-0.5 rounded-full">Oferta</span>
+                <h3 class="font-display font-extrabold uppercase text-xl text-white truncate mt-1">${c.title}</h3>
+                <p class="text-xs text-muted truncate">${c.items} • ${c.benefit}</p>
+                <p class="text-base font-black text-primary-glow mt-1">R$ ${cPrice.toFixed(2).replace('.', ',')}</p>
+              </div>
+              <button onclick="addToCart('${String(c.title).replace(/'/g, "\\'")}', ${cPrice}, '${String(cImg).replace(/'/g, "\\'")}')" class="shrink-0 rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase px-4 py-2.5 shadow-apexx hover:scale-105 transition-transform">
+                + Pedir
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      syncVisualSectionsWithData();
+      observeRevealElements();
+    }
+
+    window.addFeaturedComboToCart = function addFeaturedComboToCart() {
+      const priceNum = Number(promoState.p2) || 259.90;
+      const comboName = `${promoState.title} (${promoState.items})`;
+      const comboImg = isValidImageSource(promoState.img) ? promoState.img.trim() : './logoapexx.png';
+      window.addToCart(comboName, priceNum, comboImg);
+    };
+
+    async function syncWithFirestore() {
+      try {
+        const prodSnap = await getDocs(collection(db, 'apexx_products'));
+        if (!prodSnap.empty) {
+          const remoteProducts = prodSnap.docs.map((d) => {
+            const data = d.data();
+            const fallbackMatch = fallbackProducts.find(
+              (fp) => fp.name.toLowerCase() === (data.name || '').toLowerCase()
+            );
+            return {
+              id: d.id,
+              ...data,
+              img: isValidImageSource(data.img) ? data.img.trim() : (fallbackMatch?.img || './logoapexx.png')
+            };
+          });
+          catalogProducts = remoteProducts;
+          localStorage.setItem('apexx_nutrition_products', JSON.stringify(catalogProducts));
+          renderCatalog();
+          updateCartUI();
+        }
+      } catch (err) {
+        console.warn('Falha ao buscar produtos no Firestore:', err);
+      }
+
+      try {
+        const promoSnap = await getDoc(doc(db, 'apexx_config', 'promo_principal'));
+        if (promoSnap.exists()) {
+          const remotePromo = promoSnap.data();
+          promoState = {
+            ...promoState,
+            ...remotePromo,
+            active: remotePromo.active !== false,
+            img: isValidImageSource(remotePromo.img) ? remotePromo.img.trim() : promoState.img
+          };
+          localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoState));
+        }
+      } catch (err) {
+        console.warn('Falha ao buscar combo principal no Firestore:', err);
+      }
+
+      try {
+        const combosSnap = await getDocs(collection(db, 'apexx_extra_combos'));
+        if (!combosSnap.empty) {
+          extraCombosState = combosSnap.docs.map((d) => {
+            const data = d.data();
+            return {
+              id: d.id,
+              active: data.active !== false,
+              ...data,
+              img: isValidImageSource(data.img) ? data.img.trim() : './logoapexx.png'
+            };
+          });
+          localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombosState));
+        }
+      } catch (err) {
+        console.warn('Falha ao buscar combos extras no Firestore:', err);
+      }
+
+      renderPromoAndCombos();
+    }
+
+    let cart = JSON.parse(localStorage.getItem('apexx_nutrition_cart')) || [];
+
+    function saveCart() {
+      localStorage.setItem('apexx_nutrition_cart', JSON.stringify(cart));
+    }
+
+    function resolveCartItemImg(item) {
+      const fromCatalog = catalogProducts.find(
+        (p) => p.name === item.name || p.displayTitle === item.name
+      )?.img;
+      return (isValidImageSource(fromCatalog) ? fromCatalog : null)
+        || (isValidImageSource(item.img) ? item.img : null)
+        || './logoapexx.png';
+    }
+
+    function clearCartFeedback() {
+      const feedback = document.getElementById('cart-feedback');
+      if (feedback) {
+        feedback.textContent = '';
+        feedback.classList.add('hidden');
+      }
+    }
+
+    function showCartFeedback(message) {
+      const feedback = document.getElementById('cart-feedback');
+      if (feedback) {
+        feedback.textContent = message;
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function updateDeliveryBadge() {
+      const deliverySelect = document.getElementById('delivery-method');
+      const badge = document.getElementById('cart-delivery-badge');
+      const checkoutVisible = !document.getElementById('cart-step-checkout')?.classList.contains('hidden');
+      if (!badge) return;
+      badge.textContent = checkoutVisible && deliverySelect ? deliverySelect.value : 'A combinar';
+    }
+
+    window.handleDeliveryMethodChange = function handleDeliveryMethodChange() {
+      clearCartFeedback();
+      updateDeliveryBadge();
+    };
+
+    window.openCheckoutFormStep = function openCheckoutFormStep() {
+      clearCartFeedback();
+      if (cart.length === 0) {
+        showCartFeedback('Adicione pelo menos um produto ao carrinho antes de finalizar.');
+        return;
+      }
+
+      document.getElementById('cart-step-items')?.classList.add('hidden');
+      document.getElementById('cart-step-checkout')?.classList.remove('hidden');
+      document.getElementById('cart-actions-items')?.classList.add('hidden');
+      document.getElementById('cart-actions-checkout')?.classList.remove('hidden');
+
+      const titleEl = document.getElementById('cart-modal-title');
+      if (titleEl) titleEl.textContent = 'Dados do Pedido';
+
+      updateDeliveryBadge();
+    };
+
+    window.backToCartItemsStep = function backToCartItemsStep() {
+      clearCartFeedback();
+      document.getElementById('cart-step-checkout')?.classList.add('hidden');
+      document.getElementById('cart-step-items')?.classList.remove('hidden');
+      document.getElementById('cart-actions-checkout')?.classList.add('hidden');
+      document.getElementById('cart-actions-items')?.classList.remove('hidden');
+
+      const titleEl = document.getElementById('cart-modal-title');
+      if (titleEl) titleEl.textContent = 'O Seu Pedido';
+
+      updateDeliveryBadge();
+    };
+
+    window.addToCart = function addToCart(name, price, img) {
+      clearCartFeedback();
+      const matched = catalogProducts.find((p) => p.name === name || p.displayTitle === name);
+      const resolvedImg = (isValidImageSource(matched?.img) ? matched.img : null)
+        || (isValidImageSource(img) ? img : null)
+        || './logoapexx.png';
+      const existing = cart.find((item) => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+        existing.img = resolvedImg;
+      } else {
+        cart.push({ name, price, img: resolvedImg, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      openCartModal();
+    };
+
+    window.changeQty = function changeQty(index, delta) {
+      clearCartFeedback();
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-step-items');
+      const totalBadge = document.getElementById('floating-cart-badge');
+      const headerBadge = document.getElementById('header-cart-badge');
+      const totalPriceEl = document.getElementById('cart-total-price');
+      const modalItemCount = document.getElementById('modal-item-count');
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      if (modalItemCount) {
+        modalItemCount.innerText = totalCount === 1 ? '1 item selecionado' : `${totalCount} itens selecionados`;
+      }
+
+      if (totalCount > 0) {
+        totalBadge.innerText = totalCount;
+        totalBadge.classList.remove('hidden');
+        headerBadge.innerText = totalCount;
+        headerBadge.classList.remove('hidden');
+      } else {
+        totalBadge.classList.add('hidden');
+        headerBadge.classList.add('hidden');
+      }
+
+      totalPriceEl.innerText = `R$ ${totalPrice.toFixed(2).replace('.', ',')}`;
+
+      if (cart.length === 0) {
+        backToCartItemsStep();
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center text-muted py-12">
+            <div class="w-16 h-16 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-glow mb-3">
+              <i class="fas fa-dumbbell text-2xl"></i>
+            </div>
+            <p class="font-bold text-white text-lg">O seu carrinho está vazio</p>
+            <p class="text-xs text-muted mt-1 max-w-[220px]">Explore o catálogo da APEXX NUTRITION e adicione seus suplementos!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, index) => {
+        const thumbSrc = resolveCartItemImg(item);
+        return `
+          <div class="flex items-center gap-3.5 bg-carbon p-3.5 rounded-2xl shadow-soft border border-white/10 transition-all hover:border-primary/40">
+            <div class="w-16 h-16 rounded-xl shrink-0 border border-white/10 bg-steel flex items-center justify-center overflow-hidden relative">
+              <i class="fas fa-dumbbell text-primary-glow/70 text-xl"></i>
+              <img
+                src="${thumbSrc}"
+                draggable="false"
+                alt=""
+                class="w-full h-full object-cover absolute inset-0"
+                onload="this.previousElementSibling.style.display='none'"
+                onerror="this.classList.add('hidden')"
+              >
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-white truncate leading-tight">${item.name}</h4>
+              <p class="text-xs font-black text-primary-glow mt-1">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-surface px-2.5 py-1.5 rounded-full border border-white/10">
+              <button onclick="changeQty(${index}, -1)" class="w-6 h-6 rounded-full bg-steel text-white text-xs font-bold flex items-center justify-center hover:bg-primary transition-colors active:scale-90">-</button>
+              <span class="text-xs font-bold text-white px-1.5 min-w-[1.2rem] text-center">${item.qty}</span>
+              <button onclick="changeQty(${index}, 1)" class="w-6 h-6 rounded-full bg-steel text-white text-xs font-bold flex items-center justify-center hover:bg-primary transition-colors active:scale-90">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleCartModal = function toggleCartModal() {
+      const modal = document.getElementById('cart-modal');
+      clearCartFeedback();
+      modal.classList.toggle('hidden');
+      if (modal.classList.contains('hidden')) {
+        backToCartItemsStep();
+      }
+    };
+
+    function openCartModal() {
+      const modal = document.getElementById('cart-modal');
+      clearCartFeedback();
+      modal.classList.remove('hidden');
+    }
+
+    window.checkoutWhatsApp = function checkoutWhatsApp() {
+      clearCartFeedback();
+      if (cart.length === 0) {
+        showCartFeedback('Adicione pelo menos um produto ao carrinho antes de finalizar.');
+        return;
+      }
+
+      const customerName = document.getElementById('customer-name')?.value.trim() || '';
+      const customerAddress = document.getElementById('customer-address')?.value.trim() || '';
+      const deliveryMethod = document.getElementById('delivery-method')?.value || 'A combinar';
+      const paymentMethod = document.getElementById('payment-method')?.value || 'PIX';
+
+      if (!customerName) {
+        showCartFeedback('Preencha o seu nome antes de enviar pelo WhatsApp.');
+        document.getElementById('customer-name')?.focus();
+        return;
+      }
+
+      if (!customerAddress) {
+        showCartFeedback('Preencha o endereço ou referência de retirada antes de enviar.');
+        document.getElementById('customer-address')?.focus();
+        return;
+      }
+
+      let message = "Olá! Gostaria de fazer o seguinte pedido na *APEXX NUTRITION LTDA*:\n\n";
+      cart.forEach((item) => {
+        message += `• *${item.qty}x* ${item.name} (R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')})\n`;
+      });
+
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      message += `\n*Total: R$ ${totalPrice.toFixed(2).replace('.', ',')}*\n\n`;
+      message += `*Nome:* ${customerName}\n`;
+      message += `*Endereço:* ${customerAddress}\n`;
+      message += `*Forma de entrega:* ${deliveryMethod}\n`;
+      message += `*Forma de pagamento:* ${paymentMethod}\n\n`;
+      message += "Aguardo a confirmação do pedido!";
+
+      const encodedUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(encodedUrl, '_blank', 'noopener,noreferrer');
+
+      cart = [];
+      saveCart();
+      updateCartUI();
+      if (document.getElementById('customer-name')) document.getElementById('customer-name').value = '';
+      if (document.getElementById('customer-address')) document.getElementById('customer-address').value = '';
+      backToCartItemsStep();
+      toggleCartModal();
+    };
+
+    renderCatalog();
+    renderPromoAndCombos();
+    updateCartUI();
+    observeRevealElements();
+    syncWithFirestore();
+  </script>
+</body>
+</html>
