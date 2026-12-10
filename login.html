@@ -247,7 +247,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
             <h2 class="text-4xl font-display font-black uppercase text-white">Combos & Ofertas</h2>
-            <p class="text-xs text-muted mt-1">Edite o combo em destaque, benefícios e cadastre novos combos ou ofertas.</p>
+            <p class="text-xs text-muted mt-1">Ative ou desative promoções, edite o combo em destaque e cadastre novas ofertas.</p>
           </div>
           <button type="button" onclick="openComboModal()" class="btn-gradient rounded-full text-white font-extrabold uppercase tracking-wide px-6 py-3 shadow-apexx border border-white/10 hover:scale-105 transition-all text-xs flex items-center gap-2">
             <i class="fas fa-plus"></i> Novo Combo ou Oferta
@@ -257,6 +257,22 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Formulário do Combo em Destaque -->
           <form onsubmit="savePromo(event)" class="lg:col-span-7 bg-surface p-6 rounded-[2rem] shadow-soft space-y-5 border border-white/10">
+            <div class="flex items-center justify-between gap-4 bg-carbon border border-white/10 rounded-2xl p-4">
+              <div>
+                <p class="text-xs font-extrabold uppercase text-white">Status do Combo em Destaque</p>
+                <p id="promo-status-desc" class="text-[11px] text-emerald-300 font-semibold mt-0.5">Visível na vitrine principal</p>
+              </div>
+              <button
+                type="button"
+                id="promo-active-toggle"
+                onclick="togglePromoFormActive()"
+                class="shrink-0 rounded-full px-4 py-2 text-xs font-extrabold uppercase transition-all flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+              >
+                <i class="fas fa-toggle-on text-base"></i>
+                <span id="promo-active-label">Ativo</span>
+              </button>
+            </div>
+
             <div>
               <label class="block text-xs font-bold uppercase text-silver mb-2">Título do Combo</label>
               <input type="text" id="promo-title" value="Combo Força Extrema!" required class="w-full bg-carbon border border-white/15 rounded-2xl py-3 px-4 text-sm font-bold text-white focus:outline-none focus:border-primary-glow">
@@ -311,7 +327,7 @@
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <h3 class="font-display font-black uppercase text-2xl text-white leading-none">Novos Combos & Ofertas</h3>
-                <p class="text-[11px] text-muted mt-1">Ofertas extras cadastradas no banco.</p>
+                <p class="text-[11px] text-muted mt-1">Ative, desative ou remova ofertas extras.</p>
               </div>
               <button type="button" onclick="openComboModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-primary text-white flex items-center justify-center text-xs transition-colors" title="Adicionar combo ou oferta">
                 <i class="fas fa-plus"></i>
@@ -437,6 +453,11 @@
           <label class="block text-xs font-bold uppercase text-silver mb-1">Benefício Principal</label>
           <input type="text" id="new-combo-benefit" required placeholder="Ex: Máxima energia, foco extremo e recuperação muscular" class="w-full bg-carbon border border-white/15 rounded-xl py-2.5 px-3 text-sm font-semibold text-white focus:outline-none focus:border-primary-glow">
         </div>
+
+        <label class="flex items-center justify-between bg-carbon border border-white/15 rounded-xl px-4 py-3 cursor-pointer">
+          <span class="text-xs font-bold uppercase text-silver">Ativar promoção imediatamente</span>
+          <input type="checkbox" id="new-combo-active" checked class="h-4 w-4 accent-[#d90429]">
+        </label>
 
         <div>
           <label class="block text-xs font-bold uppercase text-silver mb-1">Foto do Combo (Opcional)</label>
@@ -886,13 +907,56 @@
       benefit: 'Força extrema, foco intenso e máxima performance',
       p1: '139.90',
       p2: '259.90',
-      img: './1000872606.jpg'
+      img: './1000872606.jpg',
+      active: true
     };
 
     let promoData = { ...defaultPromo, ...(JSON.parse(localStorage.getItem('apexx_nutrition_promo')) || {}) };
-    let extraCombos = JSON.parse(localStorage.getItem('apexx_nutrition_extra_combos')) || [];
+    let promoFormActive = promoData.active !== false;
+    let extraCombos = (JSON.parse(localStorage.getItem('apexx_nutrition_extra_combos')) || []).map(c => ({
+      ...c,
+      active: c.active !== false
+    }));
+
+    function updatePromoFormToggleUI() {
+      const btn = document.getElementById('promo-active-toggle');
+      const label = document.getElementById('promo-active-label');
+      const desc = document.getElementById('promo-status-desc');
+      if (!btn || !label || !desc) return;
+
+      if (promoFormActive) {
+        btn.className = 'shrink-0 rounded-full px-4 py-2 text-xs font-extrabold uppercase transition-all flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        btn.innerHTML = '<i class="fas fa-toggle-on text-base"></i><span>Ativo</span>';
+        desc.className = 'text-[11px] text-emerald-300 font-semibold mt-0.5';
+        desc.textContent = 'Visível na vitrine principal';
+      } else {
+        btn.className = 'shrink-0 rounded-full px-4 py-2 text-xs font-extrabold uppercase transition-all flex items-center gap-2 bg-white/10 text-muted border border-white/15';
+        btn.innerHTML = '<i class="fas fa-toggle-off text-base"></i><span>Desativado</span>';
+        desc.className = 'text-[11px] text-amber-300 font-semibold mt-0.5';
+        desc.textContent = 'Oculto na vitrine principal';
+      }
+    }
+
+    window.togglePromoFormActive = async function togglePromoFormActive() {
+      promoFormActive = !promoFormActive;
+      updatePromoFormToggleUI();
+
+      if (auth.currentUser) {
+        const nextPromo = { ...promoData, active: promoFormActive };
+        try {
+          await setDoc(doc(db, 'apexx_config', 'promo_principal'), nextPromo);
+          promoData = nextPromo;
+          localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoData));
+          showToast(promoFormActive ? 'Combo em destaque ativado.' : 'Combo em destaque desativado.');
+        } catch (err) {
+          showToast('Erro ao atualizar status do combo no Firestore.');
+        }
+      }
+    };
 
     function hydratePromoForm() {
+      promoFormActive = promoData.active !== false;
+      updatePromoFormToggleUI();
       document.getElementById('promo-title').value = promoData.title;
       document.getElementById('promo-items').value = promoData.items;
       document.getElementById('promo-benefit').value = promoData.benefit;
@@ -927,7 +991,7 @@
       try {
         const combosSnap = await getDocs(collection(db, 'apexx_extra_combos'));
         if (!combosSnap.empty) {
-          extraCombos = combosSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          extraCombos = combosSnap.docs.map(d => ({ id: d.id, active: true, ...d.data() }));
           localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
           renderExtraCombos();
         }
@@ -949,14 +1013,15 @@
         benefit: document.getElementById('promo-benefit').value.trim(),
         p1: document.getElementById('promo-p1').value,
         p2: document.getElementById('promo-p2').value,
-        img: compressedImages.promo || promoData.img || './1000872606.jpg'
+        img: compressedImages.promo || promoData.img || './1000872606.jpg',
+        active: promoFormActive
       };
 
       try {
         await setDoc(doc(db, 'apexx_config', 'promo_principal'), updatedPromo);
         promoData = updatedPromo;
         localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoData));
-        showToast('Combo em destaque e benefício salvos no banco.');
+        showToast('Combo em destaque e status salvos no banco.');
       } catch (err) {
         showToast('Erro ao salvar combo no Firestore. Confira as regras de acesso.');
       }
@@ -976,21 +1041,64 @@
         return;
       }
 
-      container.innerHTML = extraCombos.map((c, idx) => `
-        <div class="rounded-2xl bg-carbon border border-white/10 p-3.5 flex items-start gap-3">
-          <img src="${c.img || './1000872606.jpg'}" alt="${c.title}" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/10">
-          <div class="flex-1 min-w-0">
-            <h4 class="font-display font-extrabold uppercase text-lg text-white leading-tight truncate">${c.title}</h4>
-            <p class="text-[11px] text-silver/80 font-semibold truncate">${c.items}</p>
-            <p class="text-[11px] text-muted line-clamp-1 mt-0.5">${c.benefit}</p>
-            <p class="text-sm font-black text-primary-glow mt-1">R$ ${Number(c.price).toFixed(2).replace('.', ',')}</p>
+      container.innerHTML = extraCombos.map((c, idx) => {
+        const isActive = c.active !== false;
+        return `
+          <div class="rounded-2xl bg-carbon border ${isActive ? 'border-white/10' : 'border-white/5 opacity-65'} p-3.5 flex items-start gap-3">
+            <img src="${c.img || './1000872606.jpg'}" alt="${c.title}" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/10">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <h4 class="font-display font-extrabold uppercase text-lg text-white leading-tight truncate">${c.title}</h4>
+                <span class="shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-white/10 text-muted border border-white/10'}">
+                  ${isActive ? 'Ativo' : 'Inativo'}
+                </span>
+              </div>
+              <p class="text-[11px] text-silver/80 font-semibold truncate">${c.items}</p>
+              <p class="text-[11px] text-muted line-clamp-1 mt-0.5">${c.benefit}</p>
+              <p class="text-sm font-black text-primary-glow mt-1">R$ ${Number(c.price).toFixed(2).replace('.', ',')}</p>
+            </div>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="toggleExtraComboActive(${idx})"
+                class="text-[10px] font-extrabold uppercase px-2.5 py-1.5 rounded-full border transition-colors ${isActive ? 'bg-amber-500/15 text-amber-300 border-amber-400/30 hover:bg-amber-500/25' : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:bg-emerald-500/25'}"
+                title="${isActive ? 'Desativar promoção' : 'Ativar promoção'}"
+              >
+                <i class="fas ${isActive ? 'fa-eye-slash' : 'fa-eye'} mr-1"></i>${isActive ? 'Desativar' : 'Ativar'}
+              </button>
+              <button type="button" onclick="deleteExtraCombo(${idx})" class="text-primary-glow hover:text-white text-xs p-1.5 self-end" title="Remover combo">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
           </div>
-          <button type="button" onclick="deleteExtraCombo(${idx})" class="text-primary-glow hover:text-white text-xs p-1.5" title="Remover combo">
-            <i class="fas fa-trash"></i>
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
+
+    window.toggleExtraComboActive = async function toggleExtraComboActive(idx) {
+      const combo = extraCombos[idx];
+      if (!combo) return;
+      if (!auth.currentUser) {
+        showToast('Faça login com sua conta antes de alterar o status da promoção.');
+        return;
+      }
+
+      const nextActive = !(combo.active !== false);
+      const updatedCombo = { ...combo, active: nextActive };
+
+      try {
+        if (updatedCombo.id && !String(updatedCombo.id).startsWith('combo-')) {
+          const { id, ...payload } = updatedCombo;
+          await setDoc(doc(db, 'apexx_extra_combos', id), payload, { merge: true });
+        }
+        extraCombos[idx] = updatedCombo;
+        localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
+        renderExtraCombos();
+        showToast(nextActive ? 'Promoção ativada.' : 'Promoção desativada.');
+      } catch (err) {
+        showToast('Erro ao atualizar status do combo no Firestore.');
+      }
+    };
 
     window.openComboModal = function openComboModal() {
       compressedImages.combo = '';
@@ -998,6 +1106,7 @@
       document.getElementById('new-combo-items').value = '';
       document.getElementById('new-combo-price').value = '';
       document.getElementById('new-combo-benefit').value = '';
+      document.getElementById('new-combo-active').checked = true;
       document.getElementById('new-combo-file-label').innerText = 'Selecionar Imagem do Dispositivo';
       document.getElementById('new-combo-preview-img').src = './1000872606.jpg';
       document.getElementById('new-combo-compress-status').innerText = 'Padrão: ./1000872606.jpg';
@@ -1019,11 +1128,12 @@
       const items = document.getElementById('new-combo-items').value.trim();
       const price = parseFloat(document.getElementById('new-combo-price').value);
       const benefit = document.getElementById('new-combo-benefit').value.trim();
+      const active = Boolean(document.getElementById('new-combo-active')?.checked);
       const img = compressedImages.combo || './1000872606.jpg';
 
       if (!title || !items || Number.isNaN(price) || !benefit) return;
 
-      const comboObj = { title, items, price, benefit, img };
+      const comboObj = { title, items, price, benefit, img, active };
       try {
         const ref = await addDoc(collection(db, 'apexx_extra_combos'), comboObj);
         comboObj.id = ref.id;
