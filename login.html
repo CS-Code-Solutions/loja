@@ -366,7 +366,7 @@
 
   <!-- Modal de Adicionar/Editar Produto -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-surface text-silver w-full max-w-lg rounded-[2.5rem] shadow-2xl p-6 overflow-hidden border border-white/15">
+    <div class="bg-surface text-silver w-full max-w-lg rounded-[2.5rem] shadow-2xl p-6 overflow-hidden border border-white/15 max-h-[90vh] overflow-y-auto no-scrollbar">
       <div class="flex justify-between items-center pb-4 border-b border-white/10">
         <h3 id="modal-product-title" class="font-display font-black uppercase text-2xl text-white">Cadastrar Produto</h3>
         <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20">
@@ -396,7 +396,11 @@
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-silver mb-1">Descrição Curta</label>
-          <input type="text" id="prod-desc" required class="w-full bg-carbon border border-white/15 rounded-xl py-2.5 px-3 text-sm font-semibold text-white focus:outline-none focus:border-primary-glow">
+          <input type="text" id="prod-desc" required placeholder="Resumo curto exibido no card" class="w-full bg-carbon border border-white/15 rounded-xl py-2.5 px-3 text-sm font-semibold text-white focus:outline-none focus:border-primary-glow">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-primary-glow mb-1">Detalhe Completo</label>
+          <textarea id="prod-details" rows="3" placeholder="Detalhes completos exibidos na janela ao clicar no produto (benefícios, modo de uso, destaques)..." class="w-full bg-carbon border border-primary/35 rounded-xl py-2.5 px-3 text-sm font-semibold text-white placeholder-muted focus:outline-none focus:border-primary-glow"></textarea>
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-silver mb-1">Foto do Dispositivo (Compactação Automática)</label>
@@ -737,12 +741,12 @@
 
     // ================= PRODUTOS (FIRESTORE + CACHE LOCAL) =================
     const defaultProducts = [
-      { id: 'prod-1', name: 'Carnibol Beef Protein (300g)', price: 139.90, category: 'Proteínas', desc: 'Suplemento alimentar em pó. Força extrema e construção muscular.', img: './1000872606.jpg', badge: 'Mais pedido' },
-      { id: 'prod-2', name: 'Insane Ghost (350g)', price: 149.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g. Mais energia e foco intenso.', img: './1000872566.jpg', badge: 'Apexx' },
-      { id: 'prod-3', name: 'Psichotic Dragon', price: 144.90, category: 'Pré-Treinos', desc: 'Fórmula em pó de alta potência e performance máxima.', img: './1000872600.jpg', badge: '' },
-      { id: 'prod-4', name: 'Ectoplasma Super Power', price: 134.90, category: 'Pré-Treinos', desc: 'Mais energia, foco intenso e performance máxima.', img: './1000872592.jpg', badge: 'Favorito' },
-      { id: 'prod-5', name: 'Insane Mad (350g)', price: 139.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g para treinos intensos.', img: './1000872568.jpg', badge: '' },
-      { id: 'prod-6', name: 'Psichotic Demon Black (150g)', price: 119.90, category: 'Combos', desc: 'Suplemento alimentar em pó 150g de alta intensidade.', img: './1000872590.jpg', badge: '' }
+      { id: 'prod-1', name: 'Carnibol Beef Protein (300g)', price: 139.90, category: 'Proteínas', desc: 'Suplemento alimentar em pó. Força extrema e construção muscular.', details: 'Proteína de alta absorção pensada para recuperação muscular e suporte em treinos intensos.', img: './1000872606.jpg', badge: 'Mais pedido' },
+      { id: 'prod-2', name: 'Insane Ghost (350g)', price: 149.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g. Mais energia e foco intenso.', details: 'Fórmula pré-treino concentrada para elevar o estado de alerta, disposição e resistência durante o treino.', img: './1000872566.jpg', badge: 'Apexx' },
+      { id: 'prod-3', name: 'Psichotic Dragon', price: 144.90, category: 'Pré-Treinos', desc: 'Fórmula em pó de alta potência e performance máxima.', details: 'Indicado para sessões de alta exigência física que pedem foco rápido e intensidade.', img: './1000872600.jpg', badge: '' },
+      { id: 'prod-4', name: 'Ectoplasma Super Power', price: 134.90, category: 'Pré-Treinos', desc: 'Mais energia, foco intenso e performance máxima.', details: 'Opção prática em pó para reforçar energia e rendimento nos treinos do dia a dia.', img: './1000872592.jpg', badge: 'Favorito' },
+      { id: 'prod-5', name: 'Insane Mad (350g)', price: 139.90, category: 'Pré-Treinos', desc: 'Suplemento alimentar em pó 350g para treinos intensos.', details: 'Apresentação de 350g voltada para intensidade máxima e constância nos treinos.', img: './1000872568.jpg', badge: '' },
+      { id: 'prod-6', name: 'Psichotic Demon Black (150g)', price: 119.90, category: 'Combos', desc: 'Suplemento alimentar em pó 150g de alta intensidade.', details: 'Formato compacto de 150g com pegada intensa para quem busca máxima performance.', img: './1000872590.jpg', badge: '' }
     ];
 
     let products = JSON.parse(localStorage.getItem('apexx_nutrition_products')) || [...defaultProducts];
@@ -763,25 +767,29 @@
 
     function renderProducts() {
       const grid = document.getElementById('products-grid');
-      grid.innerHTML = products.map((p, index) => `
-        <div class="bg-surface rounded-2xl shadow-soft p-3.5 flex flex-col justify-between border border-white/10">
-          <div>
-            <img src="${p.img}" alt="${p.name}" class="w-full h-40 object-cover rounded-xl mb-3 shadow-sm border border-white/10">
-            <span class="text-[10px] font-extrabold bg-primary/20 border border-primary/40 text-primary-glow px-2.5 py-0.5 rounded-full uppercase">${p.category}</span>
-            <h4 class="font-display font-extrabold uppercase text-white text-lg mt-1.5 truncate">${p.name}</h4>
-            <p class="text-xs text-muted line-clamp-1 mt-0.5">${p.desc}</p>
-            <p class="font-black text-primary-glow text-base mt-2">R$ ${Number(p.price).toFixed(2).replace('.', ',')}</p>
+      grid.innerHTML = products.map((p, index) => {
+        const detailText = p.details || p.benefit || p.benefits || '';
+        return `
+          <div class="bg-surface rounded-2xl shadow-soft p-3.5 flex flex-col justify-between border border-white/10">
+            <div>
+              <img src="${p.img}" alt="${p.name}" class="w-full h-40 object-cover rounded-xl mb-3 shadow-sm border border-white/10">
+              <span class="text-[10px] font-extrabold bg-primary/20 border border-primary/40 text-primary-glow px-2.5 py-0.5 rounded-full uppercase">${p.category}</span>
+              <h4 class="font-display font-extrabold uppercase text-white text-lg mt-1.5 truncate">${p.name}</h4>
+              <p class="text-xs text-muted line-clamp-1 mt-0.5">${p.desc}</p>
+              ${detailText ? `<p class="text-[11px] text-silver/75 line-clamp-2 mt-1"><span class="text-primary-glow font-bold">Detalhe:</span> ${detailText}</p>` : ''}
+              <p class="font-black text-primary-glow text-base mt-2">R$ ${Number(p.price).toFixed(2).replace('.', ',')}</p>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button onclick="editProduct(${index})" class="flex-1 bg-white/10 text-silver font-bold text-xs py-2 rounded-full hover:bg-white/20 hover:text-white transition-colors flex items-center justify-center gap-1.5">
+                <i class="fas fa-pen text-[10px]"></i> Editar
+              </button>
+              <button onclick="deleteProduct(${index})" class="flex-1 bg-primary/15 border border-primary/30 text-primary-glow font-bold text-xs py-2 rounded-full hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-1.5">
+                <i class="fas fa-trash text-[10px]"></i> Remover
+              </button>
+            </div>
           </div>
-          <div class="mt-4 flex gap-2">
-            <button onclick="editProduct(${index})" class="flex-1 bg-white/10 text-silver font-bold text-xs py-2 rounded-full hover:bg-white/20 hover:text-white transition-colors flex items-center justify-center gap-1.5">
-              <i class="fas fa-pen text-[10px]"></i> Editar
-            </button>
-            <button onclick="deleteProduct(${index})" class="flex-1 bg-primary/15 border border-primary/30 text-primary-glow font-bold text-xs py-2 rounded-full hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-1.5">
-              <i class="fas fa-trash text-[10px]"></i> Remover
-            </button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     window.openProductModal = function openProductModal() {
@@ -791,6 +799,7 @@
       document.getElementById('prod-price').value = '';
       document.getElementById('prod-category').value = 'Pré-Treinos';
       document.getElementById('prod-desc').value = '';
+      document.getElementById('prod-details').value = '';
       document.getElementById('prod-file-label-text').innerText = 'Selecionar Imagem';
       document.getElementById('modal-product-error').classList.add('hidden');
       compressedImages.product = '';
@@ -807,6 +816,7 @@
       document.getElementById('prod-price').value = p.price;
       document.getElementById('prod-category').value = p.category;
       document.getElementById('prod-desc').value = p.desc;
+      document.getElementById('prod-details').value = p.details || p.benefit || p.benefits || '';
       document.getElementById('prod-file-label-text').innerText = 'Alterar Imagem (Opcional)';
       document.getElementById('modal-product-error').classList.add('hidden');
 
@@ -828,6 +838,7 @@
       const price = parseFloat(document.getElementById('prod-price').value);
       const category = document.getElementById('prod-category').value;
       const desc = document.getElementById('prod-desc').value.trim();
+      const details = document.getElementById('prod-details').value.trim();
       const errorEl = document.getElementById('modal-product-error');
       const saveBtn = document.getElementById('save-product-btn');
 
@@ -853,6 +864,7 @@
         price,
         category,
         desc,
+        details,
         img: compressedImages.product,
         badge: currentItem?.badge || ''
       };
