@@ -168,20 +168,27 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- Hero Section com GIF que roda uma vez e trava no último frame -->
+  <!-- Hero Section com Banner que roda uma vez e trava no último frame -->
   <section class="relative isolate h-[92svh] min-h-[620px] overflow-hidden bg-carbon text-white">
-    <img
-      id="hero-gif"
-      src="./apexx_nutrition_banner.gif"
+    <video
+      id="hero-video"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
       class="object-cover w-full h-full relative z-[1]"
-      alt="Banner APEXX NUTRITION LTDA"
-      onerror="this.style.display='none'; document.getElementById('hero-gif-canvas').style.display='none'; document.getElementById('hero-fallback-bg').classList.remove('hidden');"
     >
-    <canvas
-      id="hero-gif-canvas"
-      class="hidden object-cover w-full h-full absolute inset-0 z-[1]"
-      aria-hidden="true"
-    ></canvas>
+      <source src="./apexx_nutrition_banner.mp4" type="video/mp4">
+      <source src="./apexx_nutrition_banner.webm" type="video/webm">
+    </video>
+
+    <img
+      id="hero-gif-fallback"
+      src="./apexx_nutrition_banner.gif"
+      class="hidden object-cover w-full h-full relative z-[1]"
+      alt="Banner APEXX NUTRITION LTDA"
+      onerror="this.style.display='none'; document.getElementById('hero-fallback-bg').classList.remove('hidden');"
+    >
 
     <div id="hero-fallback-bg" class="hidden absolute inset-0 z-[1] bg-[radial-gradient(circle_at_70%_35%,rgba(217,4,41,0.34),transparent_55%),linear-gradient(135deg,#09090b_0%,#18181b_55%,#2a040b_100%)]"></div>
 
@@ -652,46 +659,28 @@
 
     const WHATSAPP_NUMBER = '5551981061618';
 
-    // Trava o GIF na última imagem após rodar uma única vez
-    function lockGifOnLastFrame(imgEl, canvasEl) {
-      if (!imgEl || !canvasEl) return;
+    // Banner em vídeo roda uma única vez e trava no último frame
+    const heroVideo = document.getElementById('hero-video');
+    const heroGifFallback = document.getElementById('hero-gif-fallback');
+    const heroFallbackBg = document.getElementById('hero-fallback-bg');
 
-      const freezeOnCanvas = () => {
-        const width = imgEl.naturalWidth || imgEl.clientWidth;
-        const height = imgEl.naturalHeight || imgEl.clientHeight;
-        if (!width || !height) return;
+    if (heroVideo) {
+      heroVideo.addEventListener('ended', () => {
+        if (Number.isFinite(heroVideo.duration) && heroVideo.duration > 0) {
+          heroVideo.currentTime = heroVideo.duration;
+        }
+        heroVideo.pause();
+      }, { once: true });
 
-        canvasEl.width = width;
-        canvasEl.height = height;
-        const ctx = canvasEl.getContext('2d');
-        if (!ctx) return;
-
-        ctx.clearRect(0, 0, width, height);
-        ctx.drawImage(imgEl, 0, 0, width, height);
-
-        canvasEl.classList.remove('hidden');
-        canvasEl.classList.add('block');
-        imgEl.style.opacity = '0';
-        imgEl.style.pointerEvents = 'none';
-      };
-
-      const startTimer = () => {
-        const durationAttr = parseFloat(imgEl.dataset.durationMs);
-        const waitMs = Number.isFinite(durationAttr) && durationAttr > 0 ? durationAttr : 3200;
-        setTimeout(freezeOnCanvas, waitMs);
-      };
-
-      if (imgEl.complete && imgEl.naturalWidth > 0) {
-        startTimer();
-      } else {
-        imgEl.addEventListener('load', startTimer, { once: true });
-      }
+      heroVideo.addEventListener('error', () => {
+        heroVideo.classList.add('hidden');
+        if (heroGifFallback) {
+          heroGifFallback.classList.remove('hidden');
+        } else if (heroFallbackBg) {
+          heroFallbackBg.classList.remove('hidden');
+        }
+      }, { once: true });
     }
-
-    lockGifOnLastFrame(
-      document.getElementById('hero-gif'),
-      document.getElementById('hero-gif-canvas')
-    );
 
     // Filtro de Categorias
     const filterButtons = document.querySelectorAll('.filter-btn');
