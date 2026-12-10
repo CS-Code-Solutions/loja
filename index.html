@@ -112,25 +112,16 @@
       scrollbar-width: none;
     }
 
-    /* Mantém todas as bordas do banner visíveis no mobile sem cortar laterais */
+    /* Enquadramento limpo sem faixa preta sobrando e sem zoom artificial que corta bordas */
     .hero-banner-media {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center center;
       transform: none;
       transform-origin: center center;
-      background-color: #09090b;
-    }
-
-    @media (min-width: 640px) {
-      .hero-banner-media {
-        object-fit: cover;
-        object-position: center center;
-        transform: none;
-      }
     }
 
     /* Efeitos nos cards de produtos */
@@ -291,7 +282,7 @@
   </a>
 
   <!-- Hero Section -->
-  <section class="relative isolate w-full max-w-full h-[92svh] min-h-[620px] overflow-hidden bg-carbon text-white">
+  <section class="relative isolate w-full max-w-full h-[58svh] min-h-[360px] sm:h-[92svh] sm:min-h-[620px] overflow-hidden bg-carbon text-white">
     <video
       id="hero-video"
       autoplay
@@ -308,8 +299,8 @@
     <div id="hero-fallback-bg" class="hidden hero-banner-media z-[1] bg-[radial-gradient(circle_at_65%_35%,rgba(217,4,41,0.34),transparent_58%),linear-gradient(135deg,#09090b_0%,#18181b_55%,#2a040b_100%)]"></div>
 
     <!-- Selo Giratório Metálico -->
-    <div class="absolute right-4 top-24 sm:right-6 sm:top-28 z-[3] block">
-      <div class="relative h-24 w-24 sm:h-28 sm:w-28 md:h-36 md:w-36 flex items-center justify-center rounded-full bg-surface/75 backdrop-blur-sm border border-primary/40 shadow-apexx">
+    <div class="absolute right-4 top-20 sm:right-6 sm:top-28 z-[3] block">
+      <div class="relative h-20 w-20 sm:h-28 sm:w-28 md:h-36 md:w-36 flex items-center justify-center rounded-full bg-surface/75 backdrop-blur-sm border border-primary/40 shadow-apexx">
         <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full animate-spin-slow">
           <defs>
             <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
@@ -320,13 +311,13 @@
             </textPath>
           </text>
         </svg>
-        <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gradient-apexx flex items-center justify-center text-white relative z-10 shadow-inner">
-          <i class="fas fa-bolt text-lg sm:text-xl"></i>
+        <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-gradient-apexx flex items-center justify-center text-white relative z-10 shadow-inner">
+          <i class="fas fa-bolt text-base sm:text-xl"></i>
         </div>
       </div>
     </div>
 
-    <div class="relative z-[3] mx-auto flex h-full w-full max-w-6xl flex-col justify-end px-5 pb-14">
+    <div class="relative z-[3] mx-auto flex h-full w-full max-w-6xl flex-col justify-end px-5 pb-8 sm:pb-14">
       <div class="flex flex-col items-start gap-2.5">
         <a href="#catalogo" class="rounded-full bg-gradient-apexx text-white font-bold px-6 py-3 shadow-apexx border border-white/15 transition-all duration-300 text-sm hover:-translate-y-0.5">
           Ver Suplementos & Pedir
@@ -708,7 +699,6 @@
 
     const WHATSAPP_NUMBER = '5551981061618';
 
-    // Fallback global para imagens ausentes sem deixar retângulo cinza vazio
     window.handleImageFallback = function handleImageFallback(imgEl) {
       if (!imgEl) return;
       if (!imgEl.dataset.fallbackApplied) {
@@ -721,7 +711,6 @@
       imgEl.style.opacity = '0';
     };
 
-    // Observador de revelação em scroll para cards de produtos, categorias e leque
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -742,7 +731,6 @@
       });
     }
 
-    // Bloqueio de copiar texto, menu de contexto e arrastar imagens/vídeos
     document.addEventListener('copy', (e) => {
       const target = e.target;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
@@ -767,7 +755,6 @@
       }
     });
 
-    // Banner em MP4 roda uma única vez e trava no último frame
     const heroVideo = document.getElementById('hero-video');
     const heroFallbackBg = document.getElementById('hero-fallback-bg');
 
@@ -820,15 +807,20 @@
     let catalogProducts = JSON.parse(localStorage.getItem('apexx_nutrition_products')) || fallbackProducts;
     let activeFilter = 'todos';
 
-    let promoState = JSON.parse(localStorage.getItem('apexx_nutrition_promo')) || {
+    let promoState = {
       title: 'Combo Força Extrema!',
       items: 'Carnibol + Insane Ghost',
       benefit: 'Força extrema, foco intenso e máxima performance',
       p2: '259.90',
-      img: './1000872606.jpg'
+      img: './1000872606.jpg',
+      active: true,
+      ...(JSON.parse(localStorage.getItem('apexx_nutrition_promo')) || {})
     };
 
-    let extraCombosState = JSON.parse(localStorage.getItem('apexx_nutrition_extra_combos')) || [];
+    let extraCombosState = (JSON.parse(localStorage.getItem('apexx_nutrition_extra_combos')) || []).map(c => ({
+      ...c,
+      active: c.active !== false
+    }));
 
     function setSafeImageSrc(imgEl, src) {
       if (!imgEl) return;
@@ -842,16 +834,18 @@
     }
 
     function syncVisualSectionsWithData() {
+      const activeExtraCombos = extraCombosState.filter(c => c.active !== false);
       const validImgs = [
         ...catalogProducts.map(p => p.img).filter(isValidImageSource),
-        isValidImageSource(promoState?.img) ? promoState.img : null,
-        ...extraCombosState.map(c => c.img).filter(isValidImageSource)
+        promoState?.active !== false && isValidImageSource(promoState?.img) ? promoState.img : null,
+        ...activeExtraCombos.map(c => c.img).filter(isValidImageSource)
       ].filter(Boolean);
 
       const firstPre = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'pre-treino' && isValidImageSource(p.img))?.img;
       const firstProt = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'proteina' && isValidImageSource(p.img))?.img;
       const firstHard = catalogProducts.find(p => (p.category || '').toLowerCase().includes('hard') && isValidImageSource(p.img))?.img;
-      const firstCombo = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'combos' && isValidImageSource(p.img))?.img || promoState?.img;
+      const firstCombo = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'combos' && isValidImageSource(p.img))?.img
+        || (promoState?.active !== false ? promoState?.img : activeExtraCombos[0]?.img);
 
       setSafeImageSrc(document.getElementById('cat-img-pre'), firstPre || validImgs[0]);
       setSafeImageSrc(document.getElementById('cat-img-prot'), firstProt || validImgs[1] || validImgs[0]);
@@ -928,26 +922,36 @@
     });
 
     function renderPromoAndCombos() {
-      const titleEl = document.getElementById('promo-title-el');
-      const itemsEl = document.getElementById('promo-items-el');
-      const benefitEl = document.getElementById('promo-benefit-el');
-      const priceEl = document.getElementById('promo-price-el');
-      const imgEl = document.getElementById('promo-img-el');
+      const featuredCard = document.getElementById('featured-combo-card');
+      const isPromoActive = promoState?.active !== false;
 
-      const priceNum = Number(promoState.p2) || 259.90;
-      if (titleEl) titleEl.textContent = promoState.title || 'Combo Força Extrema!';
-      if (itemsEl) itemsEl.textContent = promoState.items || 'Carnibol + Insane Ghost';
-      if (benefitEl) benefitEl.textContent = promoState.benefit || 'Força extrema, foco intenso e máxima performance';
-      if (priceEl) {
-        priceEl.innerHTML = `R$ ${priceNum.toFixed(2).replace('.', ',')} <span class="text-xs font-sans font-normal text-muted">à vista ou no pix</span>`;
+      if (featuredCard) {
+        featuredCard.classList.toggle('hidden', !isPromoActive);
       }
-      if (imgEl) {
-        setSafeImageSrc(imgEl, promoState.img);
+
+      if (isPromoActive) {
+        const titleEl = document.getElementById('promo-title-el');
+        const itemsEl = document.getElementById('promo-items-el');
+        const benefitEl = document.getElementById('promo-benefit-el');
+        const priceEl = document.getElementById('promo-price-el');
+        const imgEl = document.getElementById('promo-img-el');
+
+        const priceNum = Number(promoState.p2) || 259.90;
+        if (titleEl) titleEl.textContent = promoState.title || 'Combo Força Extrema!';
+        if (itemsEl) itemsEl.textContent = promoState.items || 'Carnibol + Insane Ghost';
+        if (benefitEl) benefitEl.textContent = promoState.benefit || 'Força extrema, foco intenso e máxima performance';
+        if (priceEl) {
+          priceEl.innerHTML = `R$ ${priceNum.toFixed(2).replace('.', ',')} <span class="text-xs font-sans font-normal text-muted">à vista ou no pix</span>`;
+        }
+        if (imgEl) {
+          setSafeImageSrc(imgEl, promoState.img);
+        }
       }
 
       const extraContainer = document.getElementById('extra-combos-container');
       if (extraContainer) {
-        extraContainer.innerHTML = extraCombosState.map((c) => {
+        const activeCombos = extraCombosState.filter(c => c.active !== false);
+        extraContainer.innerHTML = activeCombos.map((c) => {
           const cPrice = Number(c.price) || 0;
           const cImg = isValidImageSource(c.img) ? c.img.trim() : './logoapexx.png';
           return `
@@ -1011,6 +1015,7 @@
           promoState = {
             ...promoState,
             ...remotePromo,
+            active: remotePromo.active !== false,
             img: isValidImageSource(remotePromo.img) ? remotePromo.img.trim() : promoState.img
           };
           localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoState));
@@ -1026,6 +1031,7 @@
             const data = d.data();
             return {
               id: d.id,
+              active: data.active !== false,
               ...data,
               img: isValidImageSource(data.img) ? data.img.trim() : './logoapexx.png'
             };
