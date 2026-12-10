@@ -288,7 +288,7 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- Hero Section com banner.mp4 deslocado/ajustado para eliminar faixa lateral -->
+  <!-- Hero Section -->
   <section class="relative isolate w-full max-w-full h-[92svh] min-h-[620px] overflow-hidden bg-carbon text-white">
     <video
       id="hero-video"
@@ -368,7 +368,10 @@
 
       <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
         <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-pre" src="./1000872566.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pré-Treinos">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-pre" src="./1000872566.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pré-Treinos">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-bolt"></i></div>
@@ -378,7 +381,10 @@
         </div>
 
         <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-prot" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Proteínas">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-prot" src="./1000872606.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Proteínas">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-dumbbell"></i></div>
@@ -388,7 +394,10 @@
         </div>
 
         <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-hard" src="./1000872600.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Fórmulas Hardcore">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-hard" src="./1000872600.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Fórmulas Hardcore">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-fire-alt"></i></div>
@@ -398,7 +407,10 @@
         </div>
 
         <div class="reveal-item relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-combo" src="./1000872592.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Combos">
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-steel to-carbon">
+            <img src="./logoapexx.png" draggable="false" alt="" class="w-24 opacity-20 object-contain">
+          </div>
+          <img id="cat-img-combo" src="./1000872592.jpg" draggable="false" onerror="handleImageFallback(this)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Combos">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-trophy"></i></div>
@@ -441,8 +453,9 @@
           <span class="text-lg font-display font-black uppercase">Top</span>
         </div>
 
-        <div class="md:w-1/2 h-72 md:h-auto relative bg-steel overflow-hidden group">
-          <img id="promo-img-el" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Combo Força Extrema Apexx">
+        <div class="md:w-1/2 h-72 md:h-auto relative bg-steel overflow-hidden group flex items-center justify-center">
+          <img src="./logoapexx.png" draggable="false" alt="" class="w-28 opacity-20 object-contain pointer-events-none">
+          <img id="promo-img-el" src="./1000872606.jpg" draggable="false" onerror="handleImageFallback(this)" class="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-700" alt="Combo Força Extrema Apexx">
         </div>
 
         <div class="md:w-1/2 p-8 text-white flex flex-col justify-center">
@@ -515,9 +528,9 @@
     <p class="text-muted mb-10 max-w-md mx-auto">A APEXX NUTRITION LTDA reúne suplementação de impacto para atletas e entusiastas que buscam resultados reais.</p>
 
     <div id="fan-showcase" class="reveal-item flex justify-center items-center h-56 relative max-w-sm mx-auto cursor-pointer">
-      <img id="fan-img-left" src="./1000872568.jpg" draggable="false" onerror="this.style.opacity='0'" class="fan-card fan-left w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute left-2 sm:left-0 -rotate-12 shadow-soft z-10" alt="Suplemento em destaque 1">
-      <img id="fan-img-center" src="./1000872566.jpg" draggable="false" onerror="this.style.opacity='0'" class="fan-card fan-center w-40 h-52 object-cover rounded-2xl border border-primary/40 bg-steel relative z-20 shadow-apexx" alt="Suplemento em destaque 2">
-      <img id="fan-img-right" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="fan-card fan-right w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute right-2 sm:right-0 rotate-12 shadow-soft z-10" alt="Suplemento em destaque 3">
+      <img id="fan-img-left" src="./1000872568.jpg" draggable="false" onerror="handleImageFallback(this)" class="fan-card fan-left w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute left-2 sm:left-0 -rotate-12 shadow-soft z-10" alt="Suplemento em destaque 1">
+      <img id="fan-img-center" src="./1000872566.jpg" draggable="false" onerror="handleImageFallback(this)" class="fan-card fan-center w-40 h-52 object-cover rounded-2xl border border-primary/40 bg-steel relative z-20 shadow-apexx" alt="Suplemento em destaque 2">
+      <img id="fan-img-right" src="./1000872606.jpg" draggable="false" onerror="handleImageFallback(this)" class="fan-card fan-right w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute right-2 sm:right-0 rotate-12 shadow-soft z-10" alt="Suplemento em destaque 3">
     </div>
   </section>
 
@@ -693,6 +706,19 @@
 
     const WHATSAPP_NUMBER = '5551981061618';
 
+    // Fallback global para imagens ausentes sem deixar retângulo cinza vazio
+    window.handleImageFallback = function handleImageFallback(imgEl) {
+      if (!imgEl) return;
+      if (!imgEl.dataset.fallbackApplied) {
+        imgEl.dataset.fallbackApplied = 'true';
+        imgEl.src = './logoapexx.png';
+        imgEl.classList.remove('object-cover');
+        imgEl.classList.add('object-contain', 'p-6', 'opacity-45');
+        return;
+      }
+      imgEl.style.opacity = '0';
+    };
+
     // Observador de revelação em scroll para cards de produtos, categorias e leque
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -785,6 +811,10 @@
       return lower || 'todos';
     }
 
+    function isValidImageSource(src) {
+      return typeof src === 'string' && src.trim().length > 4;
+    }
+
     let catalogProducts = JSON.parse(localStorage.getItem('apexx_nutrition_products')) || fallbackProducts;
     let activeFilter = 'todos';
 
@@ -799,27 +829,27 @@
     let extraCombosState = JSON.parse(localStorage.getItem('apexx_nutrition_extra_combos')) || [];
 
     function setSafeImageSrc(imgEl, src) {
-      if (!imgEl || !src) return;
-      imgEl.onload = () => {
-        imgEl.style.opacity = '1';
-      };
-      imgEl.onerror = () => {
-        imgEl.style.opacity = '0';
-      };
-      imgEl.src = src;
+      if (!imgEl) return;
+      const targetSrc = isValidImageSource(src) ? src.trim() : './logoapexx.png';
+      delete imgEl.dataset.fallbackApplied;
+      imgEl.classList.remove('object-contain', 'p-6', 'opacity-45');
+      imgEl.classList.add('object-cover');
+      imgEl.style.opacity = '1';
+      imgEl.onerror = () => window.handleImageFallback(imgEl);
+      imgEl.src = targetSrc;
     }
 
     function syncVisualSectionsWithData() {
       const validImgs = [
-        ...catalogProducts.map(p => p.img).filter(Boolean),
-        promoState?.img,
-        ...extraCombosState.map(c => c.img).filter(Boolean)
+        ...catalogProducts.map(p => p.img).filter(isValidImageSource),
+        isValidImageSource(promoState?.img) ? promoState.img : null,
+        ...extraCombosState.map(c => c.img).filter(isValidImageSource)
       ].filter(Boolean);
 
-      const firstPre = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'pre-treino')?.img;
-      const firstProt = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'proteina')?.img;
-      const firstHard = catalogProducts.find(p => (p.category || '').toLowerCase().includes('hard'))?.img;
-      const firstCombo = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'combos')?.img || promoState?.img;
+      const firstPre = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'pre-treino' && isValidImageSource(p.img))?.img;
+      const firstProt = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'proteina' && isValidImageSource(p.img))?.img;
+      const firstHard = catalogProducts.find(p => (p.category || '').toLowerCase().includes('hard') && isValidImageSource(p.img))?.img;
+      const firstCombo = catalogProducts.find(p => normalizeFilterCategory(p.category) === 'combos' && isValidImageSource(p.img))?.img || promoState?.img;
 
       setSafeImageSrc(document.getElementById('cat-img-pre'), firstPre || validImgs[0]);
       setSafeImageSrc(document.getElementById('cat-img-prot'), firstProt || validImgs[1] || validImgs[0]);
@@ -851,6 +881,7 @@
         const title = p.displayTitle || p.name;
         const unit = p.unitLabel || p.category || 'Unidade';
         const priceNum = Number(p.price) || 0;
+        const imgSrc = isValidImageSource(p.img) ? p.img.trim() : './logoapexx.png';
         const badgeHtml = p.badge
           ? `<span class="absolute top-2.5 left-2.5 bg-gradient-apexx text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-apexx">${p.badge}</span>`
           : '';
@@ -859,8 +890,9 @@
         return `
           <article style="transition-delay: ${delayMs}ms" class="reveal-item product-card bg-surface border border-white/10 rounded-[1.5rem] shadow-soft overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="relative aspect-[4/5] bg-steel overflow-hidden">
-                <img src="${p.img}" draggable="false" onerror="this.style.opacity='0'" class="product-img w-full h-full object-cover" alt="${title}">
+              <div class="relative aspect-[4/5] bg-steel overflow-hidden flex items-center justify-center">
+                <img src="./logoapexx.png" draggable="false" alt="" class="w-20 opacity-20 object-contain pointer-events-none">
+                <img src="${imgSrc}" draggable="false" onerror="handleImageFallback(this)" class="product-img w-full h-full object-cover absolute inset-0" alt="${title}">
                 ${badgeHtml}
               </div>
               <div class="p-3.5">
@@ -873,7 +905,7 @@
                 <span class="text-xs text-muted font-medium">${unit}</span>
                 <span class="text-base font-black text-primary-glow">R$ ${priceNum.toFixed(2).replace('.', ',')}</span>
               </div>
-              <button onclick="addToCart('${String(p.name).replace(/'/g, "\\'")}', ${priceNum}, '${String(p.img).replace(/'/g, "\\'")}')" class="w-full rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase tracking-wide py-2.5 flex items-center justify-center gap-1.5 shadow-apexx border border-white/10 hover:scale-[1.02] active:scale-95 transition-transform">
+              <button onclick="addToCart('${String(p.name).replace(/'/g, "\\'")}', ${priceNum}, '${String(imgSrc).replace(/'/g, "\\'")}')" class="w-full rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase tracking-wide py-2.5 flex items-center justify-center gap-1.5 shadow-apexx border border-white/10 hover:scale-[1.02] active:scale-95 transition-transform">
                 <i class="fas fa-plus"></i> Adicionar
               </button>
             </div>
@@ -907,7 +939,7 @@
       if (priceEl) {
         priceEl.innerHTML = `R$ ${priceNum.toFixed(2).replace('.', ',')} <span class="text-xs font-sans font-normal text-muted">à vista ou no pix</span>`;
       }
-      if (imgEl && promoState.img) {
+      if (imgEl) {
         setSafeImageSrc(imgEl, promoState.img);
       }
 
@@ -915,16 +947,19 @@
       if (extraContainer) {
         extraContainer.innerHTML = extraCombosState.map((c) => {
           const cPrice = Number(c.price) || 0;
+          const cImg = isValidImageSource(c.img) ? c.img.trim() : './logoapexx.png';
           return `
             <div class="reveal-item product-card bg-surface border border-white/10 rounded-[1.75rem] p-4 flex items-center gap-4 shadow-soft">
-              <img src="${c.img || './1000872606.jpg'}" draggable="false" onerror="this.style.opacity='0'" alt="${c.title}" class="product-img w-20 h-20 rounded-2xl object-cover shrink-0 border border-white/10">
+              <div class="w-20 h-20 rounded-2xl bg-steel overflow-hidden shrink-0 border border-white/10 relative flex items-center justify-center">
+                <img src="${cImg}" draggable="false" onerror="handleImageFallback(this)" alt="${c.title}" class="product-img w-full h-full object-cover">
+              </div>
               <div class="flex-1 min-w-0">
                 <span class="text-[10px] font-extrabold uppercase bg-primary/20 text-primary-glow px-2.5 py-0.5 rounded-full">Oferta</span>
                 <h3 class="font-display font-extrabold uppercase text-xl text-white truncate mt-1">${c.title}</h3>
                 <p class="text-xs text-muted truncate">${c.items} • ${c.benefit}</p>
                 <p class="text-base font-black text-primary-glow mt-1">R$ ${cPrice.toFixed(2).replace('.', ',')}</p>
               </div>
-              <button onclick="addToCart('${String(c.title).replace(/'/g, "\\'")}', ${cPrice}, '${String(c.img || './1000872606.jpg').replace(/'/g, "\\'")}')" class="shrink-0 rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase px-4 py-2.5 shadow-apexx hover:scale-105 transition-transform">
+              <button onclick="addToCart('${String(c.title).replace(/'/g, "\\'")}', ${cPrice}, '${String(cImg).replace(/'/g, "\\'")}')" class="shrink-0 rounded-full bg-gradient-apexx text-white text-xs font-extrabold uppercase px-4 py-2.5 shadow-apexx hover:scale-105 transition-transform">
                 + Pedir
               </button>
             </div>
@@ -939,14 +974,26 @@
     window.addFeaturedComboToCart = function addFeaturedComboToCart() {
       const priceNum = Number(promoState.p2) || 259.90;
       const comboName = `${promoState.title} (${promoState.items})`;
-      window.addToCart(comboName, priceNum, promoState.img || './1000872606.jpg');
+      const comboImg = isValidImageSource(promoState.img) ? promoState.img.trim() : './logoapexx.png';
+      window.addToCart(comboName, priceNum, comboImg);
     };
 
     async function syncWithFirestore() {
       try {
         const prodSnap = await getDocs(collection(db, 'apexx_products'));
         if (!prodSnap.empty) {
-          catalogProducts = prodSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const remoteProducts = prodSnap.docs.map((d) => {
+            const data = d.data();
+            const fallbackMatch = fallbackProducts.find(
+              (fp) => fp.name.toLowerCase() === (data.name || '').toLowerCase()
+            );
+            return {
+              id: d.id,
+              ...data,
+              img: isValidImageSource(data.img) ? data.img.trim() : (fallbackMatch?.img || './logoapexx.png')
+            };
+          });
+          catalogProducts = remoteProducts;
           localStorage.setItem('apexx_nutrition_products', JSON.stringify(catalogProducts));
           renderCatalog();
           updateCartUI();
@@ -958,7 +1005,12 @@
       try {
         const promoSnap = await getDoc(doc(db, 'apexx_config', 'promo_principal'));
         if (promoSnap.exists()) {
-          promoState = { ...promoState, ...promoSnap.data() };
+          const remotePromo = promoSnap.data();
+          promoState = {
+            ...promoState,
+            ...remotePromo,
+            img: isValidImageSource(remotePromo.img) ? remotePromo.img.trim() : promoState.img
+          };
           localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoState));
         }
       } catch (err) {
@@ -968,7 +1020,14 @@
       try {
         const combosSnap = await getDocs(collection(db, 'apexx_extra_combos'));
         if (!combosSnap.empty) {
-          extraCombosState = combosSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          extraCombosState = combosSnap.docs.map((d) => {
+            const data = d.data();
+            return {
+              id: d.id,
+              ...data,
+              img: isValidImageSource(data.img) ? data.img.trim() : './logoapexx.png'
+            };
+          });
           localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombosState));
         }
       } catch (err) {
@@ -988,7 +1047,9 @@
       const fromCatalog = catalogProducts.find(
         (p) => p.name === item.name || p.displayTitle === item.name
       )?.img;
-      return fromCatalog || item.img || './logoapexx.png';
+      return (isValidImageSource(fromCatalog) ? fromCatalog : null)
+        || (isValidImageSource(item.img) ? item.img : null)
+        || './logoapexx.png';
     }
 
     function clearCartFeedback() {
@@ -1054,7 +1115,9 @@
     window.addToCart = function addToCart(name, price, img) {
       clearCartFeedback();
       const matched = catalogProducts.find((p) => p.name === name || p.displayTitle === name);
-      const resolvedImg = matched?.img || img || './logoapexx.png';
+      const resolvedImg = (isValidImageSource(matched?.img) ? matched.img : null)
+        || (isValidImageSource(img) ? img : null)
+        || './logoapexx.png';
       const existing = cart.find((item) => item.name === name);
       if (existing) {
         existing.qty += 1;
