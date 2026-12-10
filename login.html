@@ -50,6 +50,23 @@
       -webkit-text-fill-color: transparent;
     }
 
+    /* Fundo responsivo do login: fcel.png no mobile e fpc.png no PC */
+    .login-bg {
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(217, 4, 41, 0.25), transparent 60%),
+        linear-gradient(rgba(9, 9, 11, 0.84), rgba(9, 9, 11, 0.96)),
+        url('./fcel.png');
+    }
+
+    @media (min-width: 768px) {
+      .login-bg {
+        background-image:
+          radial-gradient(circle at 50% 20%, rgba(217, 4, 41, 0.25), transparent 60%),
+          linear-gradient(rgba(9, 9, 11, 0.84), rgba(9, 9, 11, 0.96)),
+          url('./fpc.png');
+      }
+    }
+
     .led-card {
       position: relative;
       background: rgba(18, 18, 22, 0.9);
@@ -79,7 +96,7 @@
 <body class="bg-carbon text-silver font-sans antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white">
 
   <!-- ================= TELA DE LOGIN ================= -->
-  <section id="login-view" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-cover bg-center" style="background-image: radial-gradient(circle_at_50%_20%, rgba(217, 4, 41, 0.25), transparent 60%), linear-gradient(rgba(9, 9, 11, 0.84), rgba(9, 9, 11, 0.96)), url('./1000872606.jpg');">
+  <section id="login-view" class="login-bg fixed inset-0 z-50 flex items-center justify-center p-5 bg-cover bg-center bg-no-repeat">
 
     <div id="login-card" class="led-card w-full max-w-md rounded-[2rem] p-8 shadow-2xl text-silver relative overflow-hidden transition-all duration-300 border border-white/10">
 
@@ -99,10 +116,10 @@
 
       <form onsubmit="handleLogin(event)" class="space-y-5">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-silver/80">Usuário</label>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-silver/80">E-mail do Administrador</label>
           <div class="relative">
-            <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-primary-glow"></i>
-            <input type="text" id="login-user" value="admin" required class="w-full bg-carbon/80 border border-white/15 rounded-full py-3.5 pl-11 pr-4 text-sm text-white placeholder-muted focus:outline-none focus:border-primary-glow focus:ring-1 focus:ring-primary-glow transition-all">
+            <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-primary-glow"></i>
+            <input type="email" id="login-user" placeholder="admin@apexxnutrition.com" required class="w-full bg-carbon/80 border border-white/15 rounded-full py-3.5 pl-11 pr-4 text-sm text-white placeholder-muted focus:outline-none focus:border-primary-glow focus:ring-1 focus:ring-primary-glow transition-all">
           </div>
         </div>
 
@@ -110,11 +127,13 @@
           <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-silver/80">Senha</label>
           <div class="relative">
             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-primary-glow"></i>
-            <input type="password" id="login-pass" value="123456" required class="w-full bg-carbon/80 border border-white/15 rounded-full py-3.5 pl-11 pr-4 text-sm text-white placeholder-muted focus:outline-none focus:border-primary-glow focus:ring-1 focus:ring-primary-glow transition-all">
+            <input type="password" id="login-pass" placeholder="Digite sua senha" required class="w-full bg-carbon/80 border border-white/15 rounded-full py-3.5 pl-11 pr-4 text-sm text-white placeholder-muted focus:outline-none focus:border-primary-glow focus:ring-1 focus:ring-primary-glow transition-all">
           </div>
         </div>
 
-        <button type="submit" class="btn-gradient w-full rounded-full text-white font-extrabold uppercase tracking-wide py-4 shadow-apexx border border-white/15 hover:scale-[1.02] active:scale-95 transition-all text-sm flex items-center justify-center gap-2">
+        <div id="login-error" class="hidden text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-2xl px-4 py-2.5 text-center"></div>
+
+        <button id="login-submit-btn" type="submit" class="btn-gradient w-full rounded-full text-white font-extrabold uppercase tracking-wide py-4 shadow-apexx border border-white/15 hover:scale-[1.02] active:scale-95 transition-all text-sm flex items-center justify-center gap-2">
           <i class="fas fa-sign-in-alt"></i> Entrar no Painel
         </button>
       </form>
@@ -380,7 +399,7 @@
 
         <div id="modal-product-error" class="hidden text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2"></div>
 
-        <button type="submit" class="btn-gradient w-full rounded-full text-white font-extrabold uppercase tracking-wide py-3.5 shadow-apexx border border-white/15 hover:scale-[1.02] active:scale-95 transition-all text-xs">
+        <button id="save-product-btn" type="submit" class="btn-gradient w-full rounded-full text-white font-extrabold uppercase tracking-wide py-3.5 shadow-apexx border border-white/15 hover:scale-[1.02] active:scale-95 transition-all text-xs">
           Salvar Produto
         </button>
       </form>
@@ -469,6 +488,12 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
       getFirestore,
       collection,
       doc,
@@ -489,6 +514,7 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
 
     // LED Card Mouse Tracker
@@ -519,19 +545,80 @@
 
     window.hideToast = hideToast;
 
-    window.handleLogin = function handleLogin(e) {
+    function showLoginError(msg) {
+      const errEl = document.getElementById('login-error');
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function clearLoginError() {
+      const errEl = document.getElementById('login-error');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      const loginView = document.getElementById('login-view');
+      const adminView = document.getElementById('admin-view');
+      if (user) {
+        loginView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        adminView.classList.add('flex');
+      } else {
+        adminView.classList.add('hidden');
+        adminView.classList.remove('flex');
+        loginView.classList.remove('hidden');
+      }
+    });
+
+    window.handleLogin = async function handleLogin(e) {
       e.preventDefault();
       hideToast();
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('admin-view').classList.remove('hidden');
-      document.getElementById('admin-view').classList.add('flex');
+      clearLoginError();
+
+      const email = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value;
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      if (!email || !password) {
+        showLoginError('Preencha o e-mail e a senha.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Entrando...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('login-pass').value = '';
+      } catch (err) {
+        let friendlyMsg = 'Falha ao autenticar. Verifique e-mail e senha.';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          friendlyMsg = 'E-mail ou senha inválidos no Firebase Authentication.';
+        } else if (err.code === 'auth/too-many-requests') {
+          friendlyMsg = 'Muitas tentativas. Aguarde alguns instantes e tente novamente.';
+        } else if (err.code === 'auth/invalid-email') {
+          friendlyMsg = 'Digite um endereço de e-mail válido.';
+        }
+        showLoginError(friendlyMsg);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
     };
 
-    window.handleLogout = function handleLogout() {
+    window.handleLogout = async function handleLogout() {
       hideToast();
-      document.getElementById('admin-view').classList.add('hidden');
-      document.getElementById('admin-view').classList.remove('flex');
-      document.getElementById('login-view').classList.remove('hidden');
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.warn('Erro ao sair:', err);
+      }
     };
 
     window.switchTab = function switchTab(tabId) {
@@ -561,11 +648,13 @@
     };
 
     function compressImage(file, maxWidth = 800, quality = 0.72) {
-      return new Promise((resolve) => {
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
         reader.readAsDataURL(file);
         reader.onload = (event) => {
           const img = new Image();
+          img.onerror = () => reject(new Error('Falha ao decodificar imagem'));
           img.src = event.target.result;
           img.onload = () => {
             const canvas = document.createElement('canvas');
@@ -600,23 +689,27 @@
           if (labelEl) labelEl.innerText = file.name;
         }
 
-        const compressedBase64 = await compressImage(file);
-        compressedImages[contextKey] = compressedBase64;
+        try {
+          const compressedBase64 = await compressImage(file);
+          compressedImages[contextKey] = compressedBase64;
 
-        const imgEl = document.getElementById(imgElementId);
-        if (imgEl) {
-          imgEl.src = compressedBase64;
-          imgEl.classList.remove('hidden');
-        }
-        const placeholderEl = document.getElementById('promo-preview-placeholder');
-        if (contextKey === 'promo' && placeholderEl) {
-          placeholderEl.classList.add('hidden');
-        }
+          const imgEl = document.getElementById(imgElementId);
+          if (imgEl) {
+            imgEl.src = compressedBase64;
+            imgEl.classList.remove('hidden');
+          }
+          const placeholderEl = document.getElementById('promo-preview-placeholder');
+          if (contextKey === 'promo' && placeholderEl) {
+            placeholderEl.classList.add('hidden');
+          }
 
-        if (statusEl) {
-          const originalKB = (file.size / 1024).toFixed(0);
-          const compressedKB = (compressedBase64.length * 0.75 / 1024).toFixed(0);
-          statusEl.innerText = `Otimizada: ${originalKB}KB -> ${compressedKB}KB`;
+          if (statusEl) {
+            const originalKB = (file.size / 1024).toFixed(0);
+            const compressedKB = (compressedBase64.length * 0.75 / 1024).toFixed(0);
+            statusEl.innerText = `Otimizada: ${originalKB}KB -> ${compressedKB}KB`;
+          }
+        } catch (err) {
+          if (statusEl) statusEl.innerText = 'Erro ao otimizar imagem.';
         }
       }
     };
@@ -715,6 +808,15 @@
       const category = document.getElementById('prod-category').value;
       const desc = document.getElementById('prod-desc').value.trim();
       const errorEl = document.getElementById('modal-product-error');
+      const saveBtn = document.getElementById('save-product-btn');
+
+      errorEl.classList.add('hidden');
+
+      if (!auth.currentUser) {
+        errorEl.textContent = 'Sua sessão expirou. Saia e entre novamente com sua conta cadastrada.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
 
       if (!compressedImages.product) {
         errorEl.textContent = 'Selecione uma imagem para o produto antes de salvar.';
@@ -734,6 +836,10 @@
         badge: currentItem?.badge || ''
       };
 
+      saveBtn.disabled = true;
+      const prevBtnText = saveBtn.innerHTML;
+      saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+
       try {
         await setDoc(doc(db, 'apexx_products', docId), productData);
         if (editingIndex !== null) {
@@ -747,8 +853,13 @@
         renderProducts();
         closeProductModal();
       } catch (err) {
-        errorEl.textContent = 'Erro ao salvar no Firestore. Verifique as regras de acesso do banco.';
+        errorEl.textContent = err.code === 'permission-denied'
+          ? 'Permissão negada no Firestore. Verifique se seu usuário está logado e as regras publicadas.'
+          : `Erro ao salvar no Firestore (${err.code || 'rede'}).`;
         errorEl.classList.remove('hidden');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = prevBtnText;
       }
     };
 
@@ -759,13 +870,13 @@
         if (item.id) {
           await deleteDoc(doc(db, 'apexx_products', item.id));
         }
+        products.splice(index, 1);
+        localStorage.setItem('apexx_nutrition_products', JSON.stringify(products));
+        renderProducts();
+        showToast('Produto removido.');
       } catch (err) {
-        console.warn('Erro ao remover no Firestore:', err);
+        showToast('Erro ao remover produto. Verifique se você está autenticado.');
       }
-      products.splice(index, 1);
-      localStorage.setItem('apexx_nutrition_products', JSON.stringify(products));
-      renderProducts();
-      showToast('Produto removido.');
     };
 
     // ================= COMBO PRINCIPAL & NOVOS COMBOS (FIRESTORE) =================
@@ -827,7 +938,12 @@
 
     window.savePromo = async function savePromo(e) {
       e.preventDefault();
-      promoData = {
+      if (!auth.currentUser) {
+        showToast('Faça login com sua conta antes de atualizar o combo.');
+        return;
+      }
+
+      const updatedPromo = {
         title: document.getElementById('promo-title').value.trim(),
         items: document.getElementById('promo-items').value.trim(),
         benefit: document.getElementById('promo-benefit').value.trim(),
@@ -835,12 +951,14 @@
         p2: document.getElementById('promo-p2').value,
         img: compressedImages.promo || promoData.img || './1000872606.jpg'
       };
-      localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoData));
+
       try {
-        await setDoc(doc(db, 'apexx_config', 'promo_principal'), promoData);
+        await setDoc(doc(db, 'apexx_config', 'promo_principal'), updatedPromo);
+        promoData = updatedPromo;
+        localStorage.setItem('apexx_nutrition_promo', JSON.stringify(promoData));
         showToast('Combo em destaque e benefício salvos no banco.');
       } catch (err) {
-        showToast('Salvo localmente. Confira as permissões do Firestore.');
+        showToast('Erro ao salvar combo no Firestore. Confira as regras de acesso.');
       }
     };
 
@@ -892,6 +1010,11 @@
 
     window.saveNewCombo = async function saveNewCombo(e) {
       e.preventDefault();
+      if (!auth.currentUser) {
+        showToast('Faça login com sua conta antes de adicionar um combo.');
+        return;
+      }
+
       const title = document.getElementById('new-combo-title').value.trim();
       const items = document.getElementById('new-combo-items').value.trim();
       const price = parseFloat(document.getElementById('new-combo-price').value);
@@ -904,15 +1027,14 @@
       try {
         const ref = await addDoc(collection(db, 'apexx_extra_combos'), comboObj);
         comboObj.id = ref.id;
+        extraCombos.push(comboObj);
+        localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
+        renderExtraCombos();
+        closeComboModal();
+        showToast('Novo combo / oferta salvo.');
       } catch (err) {
-        comboObj.id = `combo-${Date.now()}`;
+        showToast('Erro ao salvar combo no Firestore. Confira as regras de acesso.');
       }
-
-      extraCombos.push(comboObj);
-      localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
-      renderExtraCombos();
-      closeComboModal();
-      showToast('Novo combo / oferta salvo.');
     };
 
     window.deleteExtraCombo = async function deleteExtraCombo(idx) {
@@ -922,13 +1044,13 @@
         if (combo.id && !String(combo.id).startsWith('combo-')) {
           await deleteDoc(doc(db, 'apexx_extra_combos', combo.id));
         }
+        extraCombos.splice(idx, 1);
+        localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
+        renderExtraCombos();
+        showToast('Combo removido.');
       } catch (err) {
-        console.warn('Erro ao remover combo no Firestore:', err);
+        showToast('Erro ao remover combo no Firestore.');
       }
-      extraCombos.splice(idx, 1);
-      localStorage.setItem('apexx_nutrition_extra_combos', JSON.stringify(extraCombos));
-      renderExtraCombos();
-      showToast('Combo removido.');
     };
 
     // ================= BANNERS & CATEGORIAS =================
@@ -963,31 +1085,41 @@
 
     window.saveBanner = async function saveBanner(e) {
       e.preventDefault();
+      if (!auth.currentUser) {
+        showToast('Faça login com sua conta antes de salvar.');
+        return;
+      }
       const title = document.getElementById('banner-title').value.trim();
       const src = document.getElementById('banner-src').value.trim();
       if (!title || !src) return;
-      banners.push({ title, src });
-      localStorage.setItem('apexx_nutrition_banners', JSON.stringify(banners));
+      const nextBanners = [...banners, { title, src }];
       try {
-        await setDoc(doc(db, 'apexx_config', 'banners'), { items: banners });
+        await setDoc(doc(db, 'apexx_config', 'banners'), { items: nextBanners });
+        banners = nextBanners;
+        localStorage.setItem('apexx_nutrition_banners', JSON.stringify(banners));
+        renderBanners();
+        closeBannerModal();
+        showToast('Destaque de banner salvo.');
       } catch (err) {
-        console.warn('Erro ao salvar banner:', err);
+        showToast('Erro ao salvar banner no Firestore.');
       }
-      renderBanners();
-      closeBannerModal();
-      showToast('Destaque de banner salvo.');
     };
 
     window.deleteBanner = async function deleteBanner(idx) {
-      banners.splice(idx, 1);
-      localStorage.setItem('apexx_nutrition_banners', JSON.stringify(banners));
-      try {
-        await setDoc(doc(db, 'apexx_config', 'banners'), { items: banners });
-      } catch (err) {
-        console.warn('Erro ao atualizar banners:', err);
+      if (!auth.currentUser) {
+        showToast('Faça login com sua conta antes de remover.');
+        return;
       }
-      renderBanners();
-      showToast('Destaque removido.');
+      const nextBanners = banners.filter((_, i) => i !== idx);
+      try {
+        await setDoc(doc(db, 'apexx_config', 'banners'), { items: nextBanners });
+        banners = nextBanners;
+        localStorage.setItem('apexx_nutrition_banners', JSON.stringify(banners));
+        renderBanners();
+        showToast('Destaque removido.');
+      } catch (err) {
+        showToast('Erro ao atualizar banners no Firestore.');
+      }
     };
 
     let categories = JSON.parse(localStorage.getItem('apexx_nutrition_categories')) || ['Pré-Treinos', 'Proteínas', 'Hardcore', 'Combos'];
@@ -1004,30 +1136,40 @@
 
     window.addCategory = async function addCategory() {
       const input = document.getElementById('new-cat-name');
-      if (input.value.trim()) {
-        categories.push(input.value.trim());
+      const val = input.value.trim();
+      if (!val) return;
+      if (!auth.currentUser) {
+        showToast('Faça login com sua conta antes de adicionar categoria.');
+        return;
+      }
+      const nextCats = [...categories, val];
+      try {
+        await setDoc(doc(db, 'apexx_config', 'categories'), { items: nextCats });
+        categories = nextCats;
         localStorage.setItem('apexx_nutrition_categories', JSON.stringify(categories));
-        try {
-          await setDoc(doc(db, 'apexx_config', 'categories'), { items: categories });
-        } catch (err) {
-          console.warn('Erro ao salvar categoria:', err);
-        }
         input.value = '';
         renderCategories();
         showToast('Categoria adicionada.');
+      } catch (err) {
+        showToast('Erro ao salvar categoria no Firestore.');
       }
     };
 
     window.deleteCategory = async function deleteCategory(idx) {
-      categories.splice(idx, 1);
-      localStorage.setItem('apexx_nutrition_categories', JSON.stringify(categories));
-      try {
-        await setDoc(doc(db, 'apexx_config', 'categories'), { items: categories });
-      } catch (err) {
-        console.warn('Erro ao remover categoria:', err);
+      if (!auth.currentUser) {
+        showToast('Faça login com sua conta antes de remover categoria.');
+        return;
       }
-      renderCategories();
-      showToast('Categoria removida.');
+      const nextCats = categories.filter((_, i) => i !== idx);
+      try {
+        await setDoc(doc(db, 'apexx_config', 'categories'), { items: nextCats });
+        categories = nextCats;
+        localStorage.setItem('apexx_nutrition_categories', JSON.stringify(categories));
+        renderCategories();
+        showToast('Categoria removida.');
+      } catch (err) {
+        showToast('Erro ao remover categoria no Firestore.');
+      }
     };
 
     // Inicialização
