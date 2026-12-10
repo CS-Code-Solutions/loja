@@ -111,6 +111,38 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Blindagem contra seleção de texto e arraste/salvamento de imagens e vídeos */
+    body,
+    section,
+    article,
+    header,
+    footer {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea,
+    select,
+    [contenteditable="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    img,
+    video,
+    svg {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+    }
   </style>
 </head>
 <body class="bg-carbon text-silver font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white">
@@ -122,6 +154,7 @@
         <img
           src="./logoapexx.png"
           alt="Logo APEXX NUTRITION LTDA"
+          draggable="false"
           class="h-14 sm:h-16 md:h-20 w-auto object-contain drop-shadow-[0_4px_14px_rgba(217,4,41,0.45)]"
           onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
         >
@@ -167,15 +200,17 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- Hero Section com banner.mp4 sem máscara sobre o vídeo -->
-  <section class="relative isolate h-[92svh] min-h-[620px] overflow-hidden bg-carbon text-white">
+  <!-- Hero Section com banner.mp4 centralizado sem tarja lateral -->
+  <section class="relative isolate w-full max-w-full h-[92svh] min-h-[620px] overflow-hidden bg-carbon text-white">
     <video
       id="hero-video"
       autoplay
       muted
       playsinline
       preload="auto"
-      class="object-cover w-full h-full relative z-[1]"
+      disablePictureInPicture
+      controlsList="nodownload noplaybackrate"
+      class="absolute inset-0 w-full h-full max-w-none object-cover object-center z-[1] pointer-events-none"
     >
       <source src="./banner.mp4" type="video/mp4">
     </video>
@@ -201,8 +236,8 @@
       </div>
     </div>
 
-    <div class="relative z-[3] mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-14">
-      <div class="text-left bg-carbon/55 backdrop-blur-[2px] rounded-3xl p-4 sm:p-5 w-fit max-w-xl">
+    <div class="relative z-[3] mx-auto flex h-full w-full max-w-6xl flex-col justify-end px-5 pb-14">
+      <div class="text-left bg-carbon/55 backdrop-blur-[2px] rounded-3xl p-4 sm:p-5 w-full sm:w-fit max-w-xl">
         <span class="inline-flex items-center gap-2 rounded-full bg-gradient-apexx px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-white shadow-apexx border border-white/15">
           <i class="fas fa-fire"></i> APEXX NUTRITION LTDA
         </span>
@@ -262,7 +297,7 @@
 
       <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
         <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-pre" src="./1000872566.jpg" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pré-Treinos">
+          <img id="cat-img-pre" src="./1000872566.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pré-Treinos">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-bolt"></i></div>
@@ -272,7 +307,7 @@
         </div>
 
         <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-prot" src="./1000872606.jpg" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Proteínas">
+          <img id="cat-img-prot" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Proteínas">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-dumbbell"></i></div>
@@ -282,7 +317,7 @@
         </div>
 
         <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-hard" src="./1000872600.jpg" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Fórmulas Hardcore">
+          <img id="cat-img-hard" src="./1000872600.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Fórmulas Hardcore">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-fire-alt"></i></div>
@@ -292,7 +327,7 @@
         </div>
 
         <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-soft border border-white/10 bg-steel group">
-          <img id="cat-img-combo" src="./1000872592.jpg" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Combos">
+          <img id="cat-img-combo" src="./1000872592.jpg" draggable="false" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Combos">
           <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="w-8 h-8 rounded-full bg-primary/30 border border-primary/50 backdrop-blur-sm flex items-center justify-center mb-2 text-primary-glow"><i class="fas fa-trophy"></i></div>
@@ -336,7 +371,7 @@
         </div>
 
         <div class="md:w-1/2 h-72 md:h-auto relative bg-steel">
-          <img id="promo-img-el" src="./1000872606.jpg" onerror="this.style.opacity='0'" class="w-full h-full object-cover" alt="Combo Força Extrema Apexx">
+          <img id="promo-img-el" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-full h-full object-cover" alt="Combo Força Extrema Apexx">
         </div>
 
         <div class="md:w-1/2 p-8 text-white flex flex-col justify-center">
@@ -409,9 +444,9 @@
     <p class="text-muted mb-10 max-w-md mx-auto">A APEXX NUTRITION LTDA reúne suplementação de impacto para atletas e entusiastas que buscam resultados reais.</p>
 
     <div id="fan-showcase" class="flex justify-center items-center h-56 relative max-w-sm mx-auto">
-      <img id="fan-img-left" src="./1000872568.jpg" onerror="this.style.opacity='0'" class="w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute left-2 sm:left-0 -rotate-12 shadow-soft z-10 transition-transform duration-500" alt="Suplemento em destaque 1">
-      <img id="fan-img-center" src="./1000872566.jpg" onerror="this.style.opacity='0'" class="w-40 h-52 object-cover rounded-2xl border border-primary/40 bg-steel relative z-20 shadow-apexx transition-transform duration-500" alt="Suplemento em destaque 2">
-      <img id="fan-img-right" src="./1000872606.jpg" onerror="this.style.opacity='0'" class="w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute right-2 sm:right-0 rotate-12 shadow-soft z-10 transition-transform duration-500" alt="Suplemento em destaque 3">
+      <img id="fan-img-left" src="./1000872568.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute left-2 sm:left-0 -rotate-12 shadow-soft z-10 transition-transform duration-500" alt="Suplemento em destaque 1">
+      <img id="fan-img-center" src="./1000872566.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-40 h-52 object-cover rounded-2xl border border-primary/40 bg-steel relative z-20 shadow-apexx transition-transform duration-500" alt="Suplemento em destaque 2">
+      <img id="fan-img-right" src="./1000872606.jpg" draggable="false" onerror="this.style.opacity='0'" class="w-32 h-44 object-cover rounded-2xl border border-white/15 bg-steel absolute right-2 sm:right-0 rotate-12 shadow-soft z-10 transition-transform duration-500" alt="Suplemento em destaque 3">
     </div>
   </section>
 
@@ -438,6 +473,7 @@
       <div class="text-center border-t border-white/15 pt-8 mt-4">
         <img
           src="./logoapexx.png"
+          draggable="false"
           class="h-16 w-auto mx-auto object-contain mb-4"
           alt="Logo Rodapé APEXX NUTRITION LTDA"
           onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
@@ -526,6 +562,31 @@
 
     const WHATSAPP_NUMBER = '5551981061618';
 
+    // Bloqueio de copiar texto, menu de contexto e arrastar imagens/vídeos
+    document.addEventListener('copy', (e) => {
+      const target = e.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+      e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      const target = e.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+      if (target && (target.closest('img') || target.closest('video') || target.closest('section') || target.closest('article'))) {
+        e.preventDefault();
+      }
+    });
+
     // Banner em MP4 roda uma única vez e trava no último frame
     const heroVideo = document.getElementById('hero-video');
     const heroFallbackBg = document.getElementById('hero-fallback-bg');
@@ -558,7 +619,7 @@
     const fallbackProducts = [
       { name: 'Carnibol Beef Protein (300g)', displayTitle: 'Carnibol Beef Protein', unitLabel: 'Pote 300g', price: 139.90, category: 'proteina', desc: 'Suplemento alimentar em pó. Força extrema, construção muscular e performance máxima.', img: './1000872606.jpg', badge: 'Mais pedido' },
       { name: 'Insane Ghost (350g)', displayTitle: 'Insane Ghost', unitLabel: 'Caixa 350g', price: 149.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', img: './1000872566.jpg', badge: 'Apexx' },
-      { name: 'Psichotic Dragon', displayTitle: 'Psichotic Dragon', unitLabel: 'Pote em pó', price: 144.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó de alta potência. Mais energia, foco intenso e performance máxima.', img: './1000872600.jpg', badge: '' },
+      { name: 'Psichotic Dragon', displayTitle: 'Psichotic Dragon', unitLabel: 'Pote em pó', price: 144.90, category: 'pre-treino', desc: 'Suplemento em pó de alta potência. Mais energia, foco intenso e performance máxima.', img: './1000872600.jpg', badge: '' },
       { name: 'Ectoplasma Super Power', displayTitle: 'Ectoplasma Super Power', unitLabel: 'Pote em pó', price: 134.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó. Mais energia, foco intenso e performance máxima.', img: './1000872592.jpg', badge: 'Favorito' },
       { name: 'Insane Mad (350g)', displayTitle: 'Insane Mad', unitLabel: 'Caixa 350g', price: 139.90, category: 'pre-treino', desc: 'Suplemento alimentar em pó 350g. Mais energia, foco intenso e performance máxima.', img: './1000872568.jpg', badge: '' },
       { name: 'Psichotic Demon Black (150g)', displayTitle: 'Psichotic Demon Black', unitLabel: 'Pote 150g', price: 119.90, category: 'combos', desc: 'Suplemento alimentar em pó 150g. Mais energia, foco intenso e performance máxima.', img: './1000872590.jpg', badge: '' }
@@ -613,7 +674,6 @@
       setSafeImageSrc(document.getElementById('cat-img-hard'), firstHard || validImgs[2] || validImgs[0]);
       setSafeImageSrc(document.getElementById('cat-img-combo'), firstCombo || validImgs[0]);
 
-      // 3 imagens em estilo leque ("Identidade forjada no treino")
       const fanPool = [...validImgs];
       if (fanPool.length === 1) {
         fanPool.push(fanPool[0], fanPool[0]);
@@ -647,7 +707,7 @@
           <article class="product-card bg-surface border border-white/10 rounded-[1.5rem] shadow-soft overflow-hidden flex flex-col justify-between">
             <div>
               <div class="relative aspect-[4/5] bg-steel">
-                <img src="${p.img}" onerror="this.style.opacity='0'" class="w-full h-full object-cover" alt="${title}">
+                <img src="${p.img}" draggable="false" onerror="this.style.opacity='0'" class="w-full h-full object-cover" alt="${title}">
                 ${badgeHtml}
               </div>
               <div class="p-3.5">
@@ -702,7 +762,7 @@
           const cPrice = Number(c.price) || 0;
           return `
             <div class="bg-surface border border-white/10 rounded-[1.75rem] p-4 flex items-center gap-4 shadow-soft">
-              <img src="${c.img || './1000872606.jpg'}" onerror="this.style.opacity='0'" alt="${c.title}" class="w-20 h-20 rounded-2xl object-cover shrink-0 border border-white/10">
+              <img src="${c.img || './1000872606.jpg'}" draggable="false" onerror="this.style.opacity='0'" alt="${c.title}" class="w-20 h-20 rounded-2xl object-cover shrink-0 border border-white/10">
               <div class="flex-1 min-w-0">
                 <span class="text-[10px] font-extrabold uppercase bg-primary/20 text-primary-glow px-2.5 py-0.5 rounded-full">Oferta</span>
                 <h3 class="font-display font-extrabold uppercase text-xl text-white truncate mt-1">${c.title}</h3>
@@ -847,7 +907,7 @@
 
       container.innerHTML = cart.map((item, index) => `
         <div class="flex items-center gap-3.5 bg-carbon p-3.5 rounded-2xl shadow-soft border border-white/10 transition-all hover:border-primary/40">
-          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl shrink-0 border border-white/10">
+          <img src="${item.img}" draggable="false" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl shrink-0 border border-white/10">
           <div class="flex-1 min-w-0">
             <h4 class="font-bold text-sm text-white truncate leading-tight">${item.name}</h4>
             <p class="text-xs font-black text-primary-glow mt-1">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</p>
